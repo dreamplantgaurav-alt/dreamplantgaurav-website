@@ -40,7 +40,9 @@ CAR_KEYWORDS = [
     "sedan",
     "mpv",
     "electric vehicle",
-    "ev"
+    "ev",
+    "automobile",
+    "vehicle"
 ]
 
 
@@ -85,6 +87,7 @@ def fetch_feed(name, url):
         request,
         timeout=30
     ) as response:
+
         xml_data = response.read()
 
     root = ET.fromstring(xml_data)
@@ -297,4 +300,24 @@ def main():
     print("CAR NEWS DISCOVERY SUMMARY")
 
     print(f"Feeds successful: {successful_feeds}")
-    print(f
+    print(f"Feeds failed: {failed_feeds}")
+    print(f"New articles: {new_count}")
+    print(f"Duplicates: {duplicate_count}")
+
+    print(
+        f"Total candidates: "
+        f"{len(existing_candidates)}"
+    )
+
+    print("Output: car_candidates.json")
+    print("Discovery completed!")
+
+    print("===================================")
+
+
+# ==========================================
+# EXECUTION
+# ==========================================
+
+if __name__ == "__main__":
+    main()
