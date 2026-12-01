@@ -168,7 +168,15 @@ header {
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 850px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .hero-label {
@@ -176,13 +184,13 @@ header {
   color: var(--blue-light);
   font-size: 15px;
   font-weight: 900;
-  letter-spacing: 3px;
-  margin-bottom: 4px;
+  letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 .hero h1 {
   color: #ffffff;
-  font-size: clamp(34px, 6vw, 76px);
+  font-size: clamp(30px, 5vw, 65px);
   font-weight: 1000;
   line-height: 1.08;
   letter-spacing: -2px;
@@ -599,8 +607,17 @@ footer small {
     padding: 24px 18px;
   }
 
+  .hero-title-row {
+    gap: 8px 12px;
+  }
+
+  .hero-label {
+    font-size: 12px;
+  }
+
   .hero h1 {
-    font-size: 37px;
+    font-size: 34px;
+    letter-spacing: -1px;
   }
 
   .hero-logo {
@@ -644,6 +661,10 @@ footer small {
   .video-grid {
     grid-template-columns: 1fr;
   }
+
+  .hero h1 {
+    font-size: 28px;
+  }
 }
 </style>
 </head>
@@ -676,20 +697,25 @@ footer small {
 
   <!-- HERO -->
   <section class="hero" id="home">
-    <div class="hero-content">
-      <span class="hero-label">OFFICIAL CHANNEL</span>
 
-      <h1>DREAMPLANTGAURAV</h1>
+    <div class="hero-content">
+
+      <div class="hero-title-row">
+        <span class="hero-label">OFFICIAL CHANNEL</span>
+        <h1>DREAMPLANTGAURAV</h1>
+      </div>
 
       <p>
         Explore videos, fitness, transformation, motivation,
         lifestyle and the latest automotive updates — all in one place.
       </p>
+
     </div>
 
     <img class="hero-logo"
          src="logo.jpeg"
          alt="DREAMPLANTGAURAV Channel Logo">
+
   </section>
 
   <!-- NEW CARS NEWS -->
@@ -771,6 +797,7 @@ footer small {
 
 <footer>
   <div class="container">
+
     <div class="footer-brand">
       DREAMPLANTGAURAV <span>| OFFICIAL CHANNEL</span>
     </div>
@@ -782,17 +809,21 @@ footer small {
     <div class="footer-social">
       <a href="https://www.youtube.com/channel/UCwVdIjX52McNvb2LNszhsFw"
          target="_blank" rel="noopener">YouTube</a>
+
       <a href="https://www.instagram.com/"
          target="_blank" rel="noopener">Instagram</a>
+
       <a href="https://www.facebook.com/"
          target="_blank" rel="noopener">Facebook</a>
     </div>
 
     <small>© 2026 DREAMPLANTGAURAV. All Rights Reserved.</small>
+
   </div>
 </footer>
 
 <script>
+
 /* =====================================
    COMMON HELPERS
 ===================================== */
@@ -805,10 +836,12 @@ function safeText(value, fallback = "") {
 function safeUrl(value) {
   try {
     const url = new URL(value, window.location.href);
+
     if (url.protocol === "http:" || url.protocol === "https:") {
       return url.href;
     }
   } catch (error) {}
+
   return "";
 }
 
@@ -841,12 +874,14 @@ function makeCarCard(item) {
     img.alt = title;
     img.loading = "lazy";
     img.onerror = () => img.remove();
+
     imageWrap.appendChild(img);
   }
 
   const tag = document.createElement("span");
   tag.className = "car-tag";
   tag.textContent = brand;
+
   imageWrap.appendChild(tag);
 
   const info = document.createElement("div");
@@ -854,6 +889,7 @@ function makeCarCard(item) {
 
   const heading = document.createElement("h3");
   heading.textContent = title;
+
   info.appendChild(heading);
 
   if (url) {
@@ -863,12 +899,14 @@ function makeCarCard(item) {
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "READ FULL STORY →";
+
     info.appendChild(link);
   }
 
   const status = document.createElement("div");
   status.className = "car-status";
   status.textContent = safeText(item.status, "DISCOVERED");
+
   info.appendChild(status);
 
   card.appendChild(imageWrap);
@@ -925,15 +963,19 @@ async function loadCarNews() {
 
     allCars = candidates.filter(item => {
       const status = safeText(item.status, "discovered").toLowerCase();
+
       return status !== "rejected" && status !== "duplicate";
     });
 
     carCount.textContent = "🚘 " + allCars.length + " Updates";
+
     renderCars();
 
   } catch (error) {
     console.error("Car news error:", error);
+
     carCount.textContent = "🚘 Updates";
+
     carGrid.innerHTML =
       '<div class="empty-message">Car news could not be loaded. Please check car_candidates.json.</div>';
   }
@@ -975,7 +1017,10 @@ function getVideoTitle(video) {
 
 function getVideoCategory(video) {
   return safeText(
-    video.category || video.categories?.[0] || video.playlist_title || "Videos"
+    video.category ||
+    video.categories?.[0] ||
+    video.playlist_title ||
+    "Videos"
   );
 }
 
@@ -998,9 +1043,11 @@ function makeVideoCard(video) {
   card.className = "video-card";
 
   const link = document.createElement("a");
+
   link.href = id
     ? "https://www.youtube.com/watch?v=" + encodeURIComponent(id)
     : safeUrl(video.url || video.webpage_url || video.link) || "https://www.youtube.com/";
+
   link.target = "_blank";
   link.rel = "noopener";
 
@@ -1082,6 +1129,7 @@ categoryList.addEventListener("click", event => {
   });
 
   button.classList.add("active");
+
   activeCategory = button.dataset.category;
 
   renderVideos();
@@ -1102,11 +1150,14 @@ async function loadVideos() {
       : (Array.isArray(data.videos) ? data.videos : []);
 
     videoCount.textContent = "▶ " + allVideos.length + " Videos";
+
     renderVideos();
 
   } catch (error) {
     console.error("Video loading error:", error);
+
     videoCount.textContent = "▶ Videos";
+
     videoGrid.innerHTML =
       '<div class="empty-message">Videos could not be loaded. Please check videos.json.</div>';
   }
