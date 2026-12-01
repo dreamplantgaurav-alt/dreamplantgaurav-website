@@ -1,1043 +1,275 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>dreamplantgaurav | New Cars News & Videos</title>
-<meta name="description" content="Explore dreamplantgaurav YouTube videos, new cars news, automotive launches, reviews and updates.">
-<meta name="theme-color" content="#080b10">
-
+<meta name="description" content="Explore dreamplantgaurav videos, car news, launches, reviews and automotive updates.">
+<meta name="theme-color" content="#061126">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
-    --bg:#080b10;
-    --card:#111720;
-    --text:#f3f5f7;
-    --muted:#9ba8b6;
-    --green:#b8f34b;
-    --red:#ff3535;
-    --border:#242e3a;
-}
-
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-html {
-    scroll-behavior:smooth;
-    scroll-padding-top:90px;
-}
-
-body {
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Montserrat',sans-serif;
-    font-size:14px;
-    line-height:1.7;
-    overflow-x:hidden;
-}
-
-a {
-    color:inherit;
-    text-decoration:none;
-}
-
-img {
-    max-width:100%;
-    display:block;
-}
-
-.container {
-    width:min(1250px,92%);
-    margin:auto;
-}
-
-/* NAVBAR */
-
-.navbar {
-    position:sticky;
-    top:0;
-    z-index:1000;
-    background:rgba(8,11,16,.96);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
-}
-
-.nav-inner {
-    min-height:75px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
-}
-
-.brand {
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.brand-logo {
-    width:46px;
-    height:46px;
-    border-radius:9px;
-    object-fit:cover;
-}
-
-.brand-name {
-    font-family:'Oswald',sans-serif;
-    font-size:23px;
-    font-weight:600;
-    letter-spacing:1px;
-}
-
-.nav-links {
-    display:flex;
-    align-items:center;
-    gap:25px;
-}
-
-.nav-links a {
-    color:#b7c1cb;
-    font-size:11px;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.7px;
-}
-
-.nav-links a:hover {
-    color:white;
-}
-
-.nav-subscribe {
-    background:var(--red);
-    color:white!important;
-    padding:10px 16px;
-    border-radius:5px;
-}
-
-/* HERO */
-
-.hero {
-    padding:40px 0;
-}
-
-.hero-banner {
-    background:
-    radial-gradient(circle at 80% 20%,rgba(255,53,53,.15),transparent 35%),
-    linear-gradient(120deg,#111720,#090c11);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:38px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:25px;
-}
-
-.hero-content {
-    max-width:750px;
-}
-
-.hero-label {
-    color:var(--red);
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:2px;
-    text-transform:uppercase;
-}
-
-.hero h1 {
-    font-family:'Oswald',sans-serif;
-    font-size:clamp(36px,5vw,60px);
-    line-height:1.12;
-    margin:10px 0;
-    font-weight:700;
-}
-
-.hero h1 span {
-    color:var(--red);
-}
-
-.hero p {
-    color:var(--muted);
-    max-width:600px;
-    font-size:13px;
-}
-
-.hero-logo {
-    width:125px;
-    height:125px;
-    min-width:125px;
-    object-fit:cover;
-    border-radius:14px;
-}
-
-/* SECTIONS */
-
-.section {
-    padding:38px 0 55px;
-}
-
-.section-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    margin-bottom:25px;
-}
-
-.section-title {
-    font-family:'Oswald',sans-serif;
-    font-size:clamp(27px,4vw,38px);
-    font-weight:600;
-    line-height:1.2;
-    text-transform:uppercase;
-}
-
-.green {
-    color:var(--green);
-}
-
-.red {
-    color:var(--red);
-}
-
-.section-subtitle {
-    font-size:12px;
-    color:var(--muted);
-    margin-top:5px;
-}
-
-.section-count {
-    color:var(--muted);
-    font-size:11px;
-    font-weight:700;
-    white-space:nowrap;
-}
-
-.cars-section,
-.videos-section {
-    border-top:1px solid var(--border);
-}
-
-/* CAR NEWS */
-
-.cars-grid {
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:20px;
-}
-
-.car-card {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:10px;
-    overflow:hidden;
-    transition:.25s;
-}
-
-.car-card:hover {
-    transform:translateY(-4px);
-    border-color:#465463;
-}
-
-.car-card-image {
-    width:100%;
-    aspect-ratio:16/9;
-    object-fit:cover;
-    background:#171e27;
-}
-
-.car-card-content {
-    padding:17px;
-}
-
-.car-tag {
-    color:var(--green);
-    font-family:'Oswald',sans-serif;
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:1px;
-}
-
-.car-card h3 {
-    font-size:14px;
-    font-weight:800;
-    line-height:1.6;
-    margin:8px 0 13px;
-    display:-webkit-box;
-    -webkit-line-clamp:3;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-}
-
-.car-card p {
-    font-size:11px;
-    color:var(--muted);
-    margin-bottom:12px;
-}
-
-.car-link {
-    color:var(--green);
-    font-size:11px;
-    font-weight:800;
-    text-transform:uppercase;
-}
-
-.empty-message {
-    grid-column:1/-1;
-    text-align:center;
-    padding:35px 20px;
-    background:var(--card);
-    border:1px dashed #303b48;
-    border-radius:10px;
-    color:var(--muted);
-}
-
-.empty-message strong {
-    color:white;
-    display:block;
-    margin-bottom:6px;
-}
-
-/* VIDEO CONTROLS */
-
-.video-controls {
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-    margin-bottom:25px;
-}
-
-.search-box input {
-    width:100%;
-    padding:15px 18px;
-    background:#111720;
-    border:1px solid var(--border);
-    border-radius:7px;
-    outline:none;
-    color:white;
-    font-family:'Montserrat',sans-serif;
-    font-size:13px;
-}
-
-.search-box input:focus {
-    border-color:#657384;
-}
-
-.search-box input::placeholder {
-    color:#778492;
-}
-
-.categories {
-    display:flex;
-    gap:9px;
-    flex-wrap:wrap;
-}
-
-.category-btn {
-    background:#111720;
-    color:#aeb9c5;
-    border:1px solid var(--border);
-    padding:9px 15px;
-    border-radius:5px;
-    font-family:'Montserrat',sans-serif;
-    font-size:11px;
-    font-weight:700;
-    cursor:pointer;
-    transition:.2s;
-}
-
-.category-btn:hover,
-.category-btn.active {
-    background:var(--red);
-    color:white;
-    border-color:var(--red);
-}
-
-/* VIDEOS GRID */
-
-.videos-grid {
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:18px;
-}
-
-.video-card {
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:9px;
-    overflow:hidden;
-    transition:.25s;
-}
-
-.video-card:hover {
-    transform:translateY(-4px);
-    border-color:#465463;
-}
-
-.video-thumbnail {
-    position:relative;
-    aspect-ratio:16/9;
-    background:#171e27;
-    overflow:hidden;
-}
-
-.video-thumbnail img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:.3s;
-}
-
-.video-card:hover img {
-    transform:scale(1.05);
-}
-
-.play-icon {
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width:45px;
-    height:45px;
-    background:rgba(255,53,53,.95);
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:white;
-    font-size:17px;
-}
-
-.video-content {
-    padding:13px;
-}
-
-.video-content h3 {
-    font-size:12px;
-    line-height:1.65;
-    font-weight:800;
-    margin-bottom:9px;
-    display:-webkit-box;
-    -webkit-line-clamp:3;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-}
-
-.video-category {
-    color:var(--red);
-    font-size:10px;
-    font-weight:800;
-    text-transform:uppercase;
-    letter-spacing:.7px;
-}
-
-.video-watch {
-    display:block;
-    margin-top:10px;
-    font-size:10px;
-    color:#aab5c1;
-    font-weight:700;
-}
-
-/* FOOTER */
-
-.footer {
-    border-top:1px solid var(--border);
-    margin-top:15px;
-    padding:30px 0;
-    text-align:center;
-    color:var(--muted);
-    font-size:11px;
-}
-
-.footer-brand {
-    font-family:'Oswald',sans-serif;
-    font-size:19px;
-    color:white;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px) {
-    .videos-grid {
-        grid-template-columns:repeat(3,minmax(0,1fr));
-    }
-
-    .cars-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-}
-
-@media(max-width:700px) {
-    .nav-inner {
-        min-height:65px;
-    }
-
-    .brand-name {
-        font-size:18px;
-    }
-
-    .brand-logo {
-        width:38px;
-        height:38px;
-    }
-
-    .nav-links {
-        gap:11px;
-    }
-
-    .nav-links a {
-        font-size:9px;
-    }
-
-    .nav-subscribe {
-        padding:8px 10px;
-    }
-
-    .hero {
-        padding:25px 0;
-    }
-
-    .hero-banner {
-        padding:22px;
-    }
-
-    .hero-logo {
-        width:75px;
-        min-width:75px;
-        height:75px;
-    }
-
-    .hero p {
-        font-size:12px;
-    }
-
-    .section {
-        padding:28px 0 38px;
-    }
-
-    .cars-grid {
-        gap:12px;
-    }
-
-    .car-card-content {
-        padding:12px;
-    }
-
-    .car-card h3 {
-        font-size:12px;
-    }
-
-    .videos-grid {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:12px;
-    }
-
-    .video-content {
-        padding:10px;
-    }
-
-    .video-content h3 {
-        font-size:11px;
-    }
-}
-
-@media(max-width:430px) {
-    .nav-links {
-        gap:8px;
-    }
-
-    .nav-links a {
-        font-size:8px;
-    }
-
-    .brand-name {
-        font-size:16px;
-    }
-
-    .hero-banner {
-        padding:18px;
-    }
-
-    .hero-logo {
-        width:60px;
-        min-width:60px;
-        height:60px;
-    }
-
-    .hero h1 {
-        font-size:34px;
-    }
-
-    .section-title {
-        font-size:25px;
-    }
-
-    .category-btn {
-        padding:8px 10px;
-        font-size:10px;
-    }
-}
+:root{--bg:#050b18;--panel:#0b1730;--panel2:#0e2040;--line:#1c3b68;--text:#f4f8ff;--muted:#a9bad3;--blue:#078cff;--cyan:#16d5ff;--gold:#ffbd42}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1420px,92%);margin:auto}
+.navbar{position:sticky;top:0;z-index:20;background:rgba(4,11,25,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-logo{width:50px;height:50px;object-fit:cover;border-radius:12px;border:1px solid #244c7c}
+.brand-name{font-size:20px;font-weight:900;letter-spacing:-.5px;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:clamp(12px,2.2vw,30px)}
+.nav-links a{font-size:12px;font-weight:800;color:#c5d4e9;text-transform:uppercase;letter-spacing:.5px}
+.nav-links a:hover{color:var(--cyan)}
+.nav-links .subscribe{padding:11px 18px;border-radius:30px;background:linear-gradient(110deg,#087cff,#08bfff);color:white;box-shadow:0 0 22px #087cff55}
+.hero{padding:26px 0 34px}
+.hero-banner{position:relative;overflow:hidden;min-height:390px;border:1px solid #14529a;border-radius:22px;background:radial-gradient(ellipse at 75% 20%,#123d7b 0,transparent 42%),linear-gradient(115deg,#07152e,#071126 55%,#0b2550);display:flex;align-items:center;padding:clamp(25px,5vw,68px);isolation:isolate}
+.hero-banner:before{content:"";position:absolute;z-index:-1;right:-4%;bottom:-44%;width:68%;height:115%;border-radius:50%;background:radial-gradient(ellipse,#087cff55,transparent 68%);filter:blur(8px)}
+.hero-copy{max-width:650px;position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#8eeaff;background:#087cff22;border:1px solid #168bff77;padding:7px 13px;border-radius:30px;font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-3px;margin:19px 0 15px;font-weight:900}
+.hero h1 span{display:block;color:#12bfff}
+.hero p{color:#c0d1e8;max-width:520px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border-radius:30px;font-size:12px;font-weight:900}
+.btn-primary{background:linear-gradient(110deg,#087cff,#08bfff);box-shadow:0 7px 24px #078cff44}
+.btn-secondary{border:1px solid #3973ad;background:#0b1b35}
+.hero-logo{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:clamp(105px,15vw,180px);height:clamp(105px,15vw,180px);object-fit:cover;border-radius:24px;box-shadow:0 15px 55px #0008;border:2px solid #ffffff22}
+.section{padding:35px 0 52px;border-top:1px solid #142b4c}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.kicker{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+.section-title{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-1.2px;font-weight:900;margin-top:4px}
+.section-subtitle{color:var(--muted);font-size:12px;margin-top:5px}
+.section-count{color:#9bdcff;font-size:12px;font-weight:800;white-space:nowrap}
+.cars-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.car-card{background:linear-gradient(155deg,#102447,#09162c);border:1px solid #1d4779;border-radius:16px;overflow:hidden;transition:.22s;min-width:0}
+.car-card:hover{transform:translateY(-5px);border-color:#12bfff;box-shadow:0 12px 30px #007bff22}
+.car-visual{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#168dff77,transparent 60%),linear-gradient(130deg,#173d70,#07162d)}
+.car-visual:after{content:"";position:absolute;left:8%;right:8%;bottom:24px;height:2px;background:linear-gradient(90deg,transparent,#2bdcff,transparent);box-shadow:0 0 18px #00bfff}
+.car-emoji{font-size:76px;filter:drop-shadow(0 10px 8px #0009);transform:translateY(-3px)}
+.car-card-content{padding:16px}
+.car-tag{color:#6edcff;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+.car-card h3{font-size:14px;line-height:1.5;margin:8px 0 13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.car-meta{font-size:10px;color:#91a9c8;margin-bottom:13px}
+.car-link{display:inline-flex;align-items:center;gap:7px;color:#56d9ff;font-size:11px;font-weight:900;text-transform:uppercase}
+.empty-message{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed #2a4d78;border-radius:14px;color:var(--muted);background:#0a1730}
+.video-controls{display:grid;gap:15px;margin-bottom:22px}
+.search-box input{width:100%;padding:14px 17px;border-radius:10px;background:#0b1730;border:1px solid #24466f;color:white;font:inherit;font-size:13px;outline:none}
+.search-box input:focus{border-color:var(--cyan)}
+.categories{display:flex;gap:9px;flex-wrap:wrap}
+.category-btn{padding:9px 14px;border:1px solid #25466e;border-radius:30px;background:#0b1730;color:#c0d1e8;font-size:11px;font-weight:800;cursor:pointer}
+.category-btn.active,.category-btn:hover{background:#087cff;border-color:#087cff;color:white}
+.videos-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.video-card{overflow:hidden;border-radius:14px;border:1px solid #1c3b68;background:#0b1730;transition:.2s}
+.video-card:hover{transform:translateY(-4px);border-color:#10bfff}
+.video-thumbnail{position:relative;aspect-ratio:16/9;background:#132a4b;overflow:hidden}
+.video-thumbnail img{width:100%;height:100%;object-fit:cover}
+.play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#087cffed;color:white;box-shadow:0 0 20px #078cff77}
+.video-content{padding:13px}
+.video-content h3{font-size:12px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.video-category{display:block;margin-top:9px;color:#55d7ff;font-size:10px;font-weight:900;text-transform:uppercase}
+.video-watch{display:block;margin-top:8px;color:#9bb4d2;font-size:10px;font-weight:800}
+.footer{border-top:1px solid #18365d;padding:28px 0;text-align:center;color:#91a9c8;font-size:11px}
+.footer-brand{font-size:18px;font-weight:900;color:white;margin-bottom:5px}
+@media(max-width:1000px){.cars-grid,.videos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-logo{right:5%;opacity:.85}}
+@media(max-width:650px){.nav-inner{padding:12px 0;align-items:flex-start;flex-direction:column;gap:10px}.nav-links{width:100%;overflow-x:auto;padding-bottom:5px;gap:18px}.nav-links a{white-space:nowrap;font-size:10px}.brand-name{font-size:18px}.brand-logo{width:42px;height:42px}.hero-banner{min-height:360px;padding:26px 22px;align-items:flex-start}.hero-copy{max-width:100%}.hero-logo{width:68px;height:68px;right:18px;top:18px;transform:none;border-radius:14px;opacity:1}.hero h1{font-size:44px;letter-spacing:-2px;margin-top:70px}.hero p{font-size:13px}.section{padding:28px 0 38px}.cars-grid,.videos-grid{grid-template-columns:1fr 1fr;gap:11px}.car-visual{height:110px}.car-emoji{font-size:58px}.car-card-content{padding:11px}.car-card h3{font-size:12px}.section-heading{align-items:flex-start}.section-count{font-size:10px}}
+@media(max-width:380px){.cars-grid,.videos-grid{grid-template-columns:1fr}.hero h1{font-size:39px}}
 </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-
 <nav class="navbar">
-<div class="container nav-inner">
-
-<a href="#home" class="brand">
-<img src="logo.jpeg" class="brand-logo" alt="dreamplantgaurav logo">
-<span class="brand-name">dreamplantgaurav</span>
-</a>
-
-<div class="nav-links">
-<a href="#home">Home</a>
-<a href="#videos">Videos</a>
-<a href="#cars">New Cars News</a>
-<a href="https://www.youtube.com/channel/UCwVdIjX52McNvb2LNszhsFw" target="_blank" rel="noopener" class="nav-subscribe">Subscribe</a>
-</div>
-
-</div>
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <img src="logo.jpeg" class="brand-logo" alt="dreamplantgaurav channel logo">
+      <span class="brand-name">dreamplantgaurav</span>
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a><a href="#videos">Videos</a><a href="#cars">New Cars News</a>
+      <a class="subscribe" href="https://www.youtube.com/channel/UCwVdIjX52McNvb2LNszhsFw" target="_blank" rel="noopener">Subscribe ↗</a>
+    </div>
+  </div>
 </nav>
 
-<!-- HERO -->
-
 <header class="hero" id="home">
-<div class="container">
-
-<div class="hero-banner">
-
-<div class="hero-content">
-<span class="hero-label">Official Channel Website</span>
-
-<h1>
-DREAM<br>
-<span>PLANTGAURAV</span>
-</h1>
-
-<p>
-Explore videos, fitness, transformation, motivation,
-lifestyle and the latest automotive updates — all in one place.
-</p>
-</div>
-
-<img src="logo.jpeg" alt="dreamplantgaurav logo" class="hero-logo">
-
-</div>
-</div>
+  <div class="container">
+    <div class="hero-banner">
+      <div class="hero-copy">
+        <span class="eyebrow">Official channel website</span>
+        <h1>DREAM <span>PLANTGAURAV</span></h1>
+        <p>Car news, launches, automotive updates and videos — explore everything from the dreamplantgaurav channel in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cars">Explore Car News →</a>
+          <a class="btn btn-secondary" href="#videos">Watch Videos ▶</a>
+        </div>
+      </div>
+      <img src="logo.jpeg" class="hero-logo" alt="dreamplantgaurav logo">
+    </div>
+  </div>
 </header>
 
-<!-- NEW CARS NEWS -->
-
-<section class="section cars-section" id="cars">
-<div class="container">
-
-<div class="section-heading">
-<div>
-
-<h2 class="section-title">
-<span class="green">New Cars</span> News
-</h2>
-
-<p class="section-subtitle">
-New Launches · Upcoming Cars · EVs · Facelifts · Auto Updates
-</p>
-
-</div>
-
-<span class="section-count" id="carCount">Loading news...</span>
-</div>
-
-<div class="cars-grid" id="carsGrid">
-<div class="empty-message">Loading latest automotive news...</div>
-</div>
-
-</div>
+<section class="section" id="cars">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="kicker">Automotive updates</div><h2 class="section-title">New Car News</h2><p class="section-subtitle">New launches · Upcoming cars · EVs · Facelifts · Auto updates</p></div>
+      <span class="section-count" id="carCount">Loading news…</span>
+    </div>
+    <div class="cars-grid" id="carsGrid"><div class="empty-message">Loading latest automotive news…</div></div>
+  </div>
 </section>
 
-<!-- VIDEOS -->
-
-<section class="section videos-section" id="videos">
-<div class="container">
-
-<div class="section-heading">
-<div>
-
-<h2 class="section-title">
-<span class="red">Latest</span> Videos
-</h2>
-
-<p class="section-subtitle">
-Watch videos from the dreamplantgaurav YouTube channel
-</p>
-
-</div>
-
-<span class="section-count" id="videoCount"></span>
-</div>
-
-<div class="video-controls">
-
-<div class="search-box">
-<input type="search" id="videoSearch" placeholder="Search videos..." aria-label="Search videos">
-</div>
-
-<div class="categories" id="categories">
-
-<button class="category-btn active" data-category="All Videos">All Videos</button>
-<button class="category-btn" data-category="Fitness">Fitness</button>
-<button class="category-btn" data-category="Transformation">Transformation</button>
-<button class="category-btn" data-category="Motivation">Motivation</button>
-<button class="category-btn" data-category="Lifestyle">Lifestyle</button>
-<button class="category-btn" data-category="Travel">Travel</button>
-
-</div>
-</div>
-
-<div class="videos-grid" id="videosGrid">
-<div class="empty-message">Loading videos...</div>
-</div>
-
-</div>
+<section class="section" id="videos">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="kicker">From our YouTube channel</div><h2 class="section-title">Latest Videos</h2><p class="section-subtitle">Fitness, transformation, motivation, lifestyle and travel</p></div>
+      <span class="section-count" id="videoCount"></span>
+    </div>
+    <div class="video-controls">
+      <div class="search-box"><input type="search" id="videoSearch" placeholder="Search videos…" aria-label="Search videos"></div>
+      <div class="categories" id="categories">
+        <button class="category-btn active" data-category="All Videos">All Videos</button>
+        <button class="category-btn" data-category="Fitness">Fitness</button>
+        <button class="category-btn" data-category="Transformation">Transformation</button>
+        <button class="category-btn" data-category="Motivation">Motivation</button>
+        <button class="category-btn" data-category="Lifestyle">Lifestyle</button>
+        <button class="category-btn" data-category="Travel">Travel</button>
+      </div>
+    </div>
+    <div class="videos-grid" id="videosGrid"><div class="empty-message">Loading videos…</div></div>
+  </div>
 </section>
 
-<!-- FOOTER -->
-
-<footer class="footer">
-<div class="container">
-<div class="footer-brand">dreamplantgaurav</div>
-<p>All Rights Reserved © <span id="year"></span> dreamplantgaurav</p>
-</div>
-</footer>
+<footer class="footer"><div class="container"><div class="footer-brand">dreamplantgaurav</div><p>All Rights Reserved © <span id="year"></span> dreamplantgaurav</p></div></footer>
 
 <script>
-
-/* CONFIG */
-
+"use strict";
 const VIDEOS_JSON = "./videos.json";
 const CARS_JSON = "./car_candidates.json";
-
-const YOUTUBE_CHANNEL =
-"https://www.youtube.com/channel/UCwVdIjX52McNvb2LNszhsFw";
-
+const YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UCwVdIjX52McNvb2LNszhsFw";
 let allVideos = [];
 let selectedCategory = "All Videos";
-
-/* ELEMENTS */
 
 const videosGrid = document.getElementById("videosGrid");
 const videoSearch = document.getElementById("videoSearch");
 const videoCount = document.getElementById("videoCount");
-
 const carsGrid = document.getElementById("carsGrid");
 const carCount = document.getElementById("carCount");
 
-/* HELPERS */
-
 function escapeHTML(value) {
-    return String(value ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+function videoId(video){return video.videoId || video.id || "";}
+function videoTitle(video){return video.title || "Untitled Video";}
+function videoCategory(video){return video.category || "Lifestyle";}
+function videoThumbnail(video){
+  const id=videoId(video);
+  return video.thumbnail || video.thumbnailUrl || (id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : "logo.jpeg");
+}
+function videoUrl(video){
+  if(video.url) return video.url;
+  const id=videoId(video);
+  return id ? `https://www.youtube.com/watch?v=${encodeURIComponent(id)}` : YOUTUBE_CHANNEL;
 }
 
-function getVideoId(video) {
-    return video.videoId || video.id || "";
+async function loadVideos(){
+  try{
+    const response=await fetch(VIDEOS_JSON,{cache:"no-store"});
+    if(!response.ok) throw new Error(`videos.json returned HTTP ${response.status}`);
+    const data=await response.json();
+    allVideos=Array.isArray(data)?data:(Array.isArray(data.videos)?data.videos:[]);
+    renderVideos();
+  }catch(error){
+    console.error("Videos loading error:",error);
+    videoCount.textContent="Unavailable";
+    videosGrid.innerHTML=`<div class="empty-message"><strong>Videos could not load.</strong><br>Check that videos.json is beside index.html.<br><a href="${YOUTUBE_CHANNEL}" target="_blank" rel="noopener">Watch on YouTube →</a></div>`;
+  }
 }
-
-function getVideoTitle(video) {
-    return video.title || "Untitled Video";
+function renderVideos(){
+  const query=videoSearch.value.trim().toLowerCase();
+  const filtered=allVideos.filter(video=>{
+    const title=videoTitle(video).toLowerCase();
+    const category=videoCategory(video).toLowerCase();
+    return (title.includes(query)||category.includes(query)) &&
+      (selectedCategory==="All Videos"||category===selectedCategory.toLowerCase());
+  });
+  videoCount.textContent=`${filtered.length} Videos`;
+  if(!filtered.length){
+    videosGrid.innerHTML='<div class="empty-message">No videos found. Try another search or category.</div>';
+    return;
+  }
+  videosGrid.innerHTML=filtered.map(video=>{
+    const title=escapeHTML(videoTitle(video));
+    const category=escapeHTML(videoCategory(video));
+    const thumb=escapeHTML(videoThumbnail(video));
+    const url=escapeHTML(videoUrl(video));
+    return `<a class="video-card" href="${url}" target="_blank" rel="noopener">
+      <div class="video-thumbnail"><img src="${thumb}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='logo.jpeg'"><span class="play-icon">▶</span></div>
+      <div class="video-content"><h3>${title}</h3><span class="video-category">${category}</span><span class="video-watch">▶ WATCH ON YOUTUBE</span></div>
+    </a>`;
+  }).join("");
 }
-
-function getVideoCategory(video) {
-    return video.category || "Lifestyle";
-}
-
-function getVideoThumbnail(video) {
-    const id = getVideoId(video);
-
-    return video.thumbnail ||
-    video.thumbnailUrl ||
-    (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "");
-}
-
-function getVideoUrl(video) {
-    if(video.url) return video.url;
-
-    const id = getVideoId(video);
-
-    return id
-    ? `https://www.youtube.com/watch?v=${id}`
-    : YOUTUBE_CHANNEL;
-}
-
-/* LOAD VIDEOS */
-
-async function loadVideos() {
-
-    try {
-
-        const response = await fetch(VIDEOS_JSON,{
-            cache:"no-store"
-        });
-
-        if(!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        allVideos = Array.isArray(data)
-        ? data
-        : Array.isArray(data.videos)
-        ? data.videos
-        : [];
-
-        renderVideos();
-
-    } catch(error) {
-
-        console.error("Videos loading error:",error);
-
-        videoCount.textContent = "Loading error";
-
-        videosGrid.innerHTML = `
-        <div class="empty-message">
-            <strong>Videos could not load.</strong>
-            Please check videos.json.
-            <br><br>
-            <a href="${YOUTUBE_CHANNEL}" target="_blank">
-            Watch videos on YouTube →
-            </a>
-        </div>`;
-    }
-}
-
-/* RENDER VIDEOS */
-
-function renderVideos() {
-
-    const searchText = videoSearch.value.trim().toLowerCase();
-
-    const filteredVideos = allVideos.filter(video=>{
-
-        const title = getVideoTitle(video).toLowerCase();
-        const category = getVideoCategory(video).toLowerCase();
-
-        const matchesSearch =
-        title.includes(searchText) ||
-        category.includes(searchText);
-
-        const matchesCategory =
-        selectedCategory === "All Videos" ||
-        category === selectedCategory.toLowerCase();
-
-        return matchesSearch && matchesCategory;
-    });
-
-    videoCount.textContent = `${filteredVideos.length} Videos`;
-
-    if(!filteredVideos.length) {
-
-        videosGrid.innerHTML = `
-        <div class="empty-message">
-        <strong>No videos found.</strong>
-        Try another search or category.
-        </div>`;
-
-        return;
-    }
-
-    videosGrid.innerHTML = filteredVideos.map(video=>{
-
-        const title = escapeHTML(getVideoTitle(video));
-        const category = escapeHTML(getVideoCategory(video));
-        const thumbnail = escapeHTML(getVideoThumbnail(video));
-        const url = escapeHTML(getVideoUrl(video));
-
-        return `
-        <a class="video-card" href="${url}" target="_blank" rel="noopener">
-
-            <div class="video-thumbnail">
-                <img src="${thumbnail}" alt="${title}" loading="lazy"
-                onerror="this.src='logo.jpeg'">
-
-                <div class="play-icon">▶</div>
-            </div>
-
-            <div class="video-content">
-                <h3>${title}</h3>
-
-                <span class="video-category">${category}</span>
-
-                <span class="video-watch">▶ WATCH ON YOUTUBE</span>
-            </div>
-
-        </a>`;
-
-    }).join("");
-}
-
-/* SEARCH */
-
 videoSearch.addEventListener("input",renderVideos);
-
-/* CATEGORY FILTER */
-
 document.querySelectorAll(".category-btn").forEach(button=>{
-
-    button.addEventListener("click",()=>{
-
-        document.querySelectorAll(".category-btn")
-        .forEach(btn=>btn.classList.remove("active"));
-
-        button.classList.add("active");
-
-        selectedCategory = button.dataset.category;
-
-        renderVideos();
-    });
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".category-btn").forEach(item=>item.classList.remove("active"));
+    button.classList.add("active");
+    selectedCategory=button.dataset.category;
+    renderVideos();
+  });
 });
 
-/* LOAD CARS NEWS */
+async function loadCarsNews(){
+  try{
+    const response=await fetch(CARS_JSON,{cache:"no-store"});
+    if(!response.ok) throw new Error(`car_candidates.json returned HTTP ${response.status}`);
+    const data=await response.json();
+    if(!data || !Array.isArray(data.candidates)) throw new Error("The candidates array is missing in car_candidates.json.");
 
-async function loadCarsNews() {
-
-    try {
-
-        const response = await fetch(CARS_JSON,{
-            cache:"no-store"
-        });
-
-        if(!response.ok) {
-            throw new Error(`HTTP Error ${response.status}`);
-        }
-
-        const rawText = await response.text();
-
-        let data;
-
-        try {
-            data = JSON.parse(rawText);
-        } catch(jsonError) {
-
-            console.error("Invalid JSON response:",rawText);
-
-            throw new Error(
-            "JSON parsing failed: " + jsonError.message
-            );
-        }
-
-        if(!data || !Array.isArray(data.candidates)) {
-            throw new Error("candidates array missing from JSON.");
-        }
-
-        const approvedNews = data.candidates.filter(item=>
-            String(item.status || "").toLowerCase() === "approved"
-        );
-
-        renderCarNews(approvedNews);
-
-    } catch(error) {
-
-        console.error("Cars News loading error:",error);
-
-        carCount.textContent = "News loading error";
-
-        carsGrid.innerHTML = `
-        <div class="empty-message">
-            <strong>New Cars News could not load.</strong>
-            <br>
-            ${escapeHTML(error.message)}
-            <br><br>
-            Please refresh the page or check car_candidates.json.
-        </div>`;
-    }
+    // Automatic publishing: discovered and approved news both appear.
+    // No manual approval is required.
+    const news=data.candidates.filter(item=>
+      item && typeof item.title==="string" && item.title.trim() &&
+      typeof item.url==="string" && /^https?:\/\//i.test(item.url)
+    );
+    renderCarNews(news);
+  }catch(error){
+    console.error("Car news loading error:",error);
+    carCount.textContent="News unavailable";
+    carsGrid.innerHTML=`<div class="empty-message"><strong>New Car News could not load.</strong><br>${escapeHTML(error.message)}<br>Check car_candidates.json is uploaded beside index.html.</div>`;
+  }
+}
+function renderCarNews(news){
+  carCount.textContent=`${news.length} Updates`;
+  if(!news.length){
+    carsGrid.innerHTML='<div class="empty-message"><strong>No car news available right now.</strong><br>New automotive updates will appear here automatically when the feed finds them.</div>';
+    return;
+  }
+  carsGrid.innerHTML=news.slice(0,12).map(item=>{
+    const title=escapeHTML(item.title || "Automotive update");
+    const url=escapeHTML(item.url || "#");
+    const source=escapeHTML(item.source || "Auto News");
+    const date=escapeHTML(item.published || "");
+    const image=item.image ? escapeHTML(item.image) : "";
+    const visual=image
+      ? `<div class="car-visual"><img src="${image}" alt="${title}" style="width:100%;height:100%;object-fit:cover" loading="lazy" onerror="this.parentElement.innerHTML='<span class=&quot;car-emoji&quot;>🚘</span>'"></div>`
+      : `<div class="car-visual"><span class="car-emoji" aria-hidden="true">🚘</span></div>`;
+    return `<article class="car-card">${visual}<div class="car-card-content">
+      <span class="car-tag">${source}</span><h3>${title}</h3>
+      <p class="car-meta">${date || "Latest automotive update"}</p>
+      <a class="car-link" href="${url}" target="_blank" rel="noopener">Read full story →</a>
+    </div></article>`;
+  }).join("");
 }
 
-/* RENDER CAR NEWS */
-
-function renderCarNews(news) {
-
-    carCount.textContent = `${news.length} Updates`;
-
-    if(!news.length) {
-
-        carsGrid.innerHTML = `
-        <div class="empty-message">
-            <strong>No approved car news right now.</strong>
-            Discovered news will appear here after approval.
-        </div>`;
-
-        return;
-    }
-
-    const displayNews = news.slice(0,12);
-
-    carsGrid.innerHTML = displayNews.map(item=>{
-
-        const title = escapeHTML(item.title || "Automotive Update");
-        const url = escapeHTML(item.url || "#");
-        const source = escapeHTML(item.source || "Auto News");
-        const image = escapeHTML(item.image || "");
-
-        return `
-        <article class="car-card">
-
-            ${
-            image
-            ? `<img class="car-card-image" src="${image}"
-                alt="${title}" loading="lazy"
-                onerror="this.style.display='none'">`
-            : `<div class="car-card-image"
-                style="display:flex;align-items:center;justify-content:center;font-size:55px">
-                🚘
-              </div>`
-            }
-
-            <div class="car-card-content">
-
-                <span class="car-tag">${source}</span>
-
-                <h3>${title}</h3>
-
-                <p>Latest automotive news and updates.</p>
-
-                <a class="car-link" href="${url}"
-                target="_blank" rel="noopener">
-                Read Full Story →
-                </a>
-
-            </div>
-
-        </article>`;
-
-    }).join("");
-}
-
-/* INITIALIZE */
-
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
+document.getElementById("year").textContent=new Date().getFullYear();
 loadVideos();
 loadCarsNews();
-
 </script>
-
 </body>
 </html>
