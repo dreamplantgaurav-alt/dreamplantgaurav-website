@@ -9,12 +9,18 @@ from pathlib import Path
 
 
 # ==========================================
-# CONFIGURATION
+# RSS SOURCES
 # ==========================================
 
 FEEDS = {
-    "GaadiWaadi": "https://gaadiwaadi.com/feed/"
+    "GaadiWaadi": "https://gaadiwaadi.com/feed/",
+    "Autocar India": "https://www.autocarindia.com/rss/all"
 }
+
+
+# ==========================================
+# FILTER KEYWORDS
+# ==========================================
 
 KEYWORDS = [
     "upcoming",
@@ -39,7 +45,7 @@ CAR_KEYWORDS = [
 
 
 # ==========================================
-# PATHS
+# FILE PATH
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -66,12 +72,12 @@ def generate_id(url):
 
 
 # ==========================================
-# RSS FETCHING
+# FETCH RSS FEED
 # ==========================================
 
 def fetch_feed(name, url):
 
-    print(f"Reading RSS feed: {name}")
+    print(f"\nReading RSS: {name}")
 
     request = urllib.request.Request(
         url,
@@ -82,7 +88,7 @@ def fetch_feed(name, url):
 
     with urllib.request.urlopen(
         request,
-        timeout=20
+        timeout=30
     ) as response:
 
         xml_data = response.read()
@@ -138,11 +144,15 @@ def fetch_feed(name, url):
 
             })
 
+    print(
+        f"{name}: {len(results)} matching articles"
+    )
+
     return results
 
 
 # ==========================================
-# MAIN PROGRAM
+# MAIN
 # ==========================================
 
 def main():
@@ -153,7 +163,7 @@ def main():
 
 
     # --------------------------------------
-    # LOAD OLD DATA
+    # LOAD EXISTING DATA
     # --------------------------------------
 
     if OUTPUT_FILE.exists():
@@ -174,7 +184,7 @@ def main():
 
 
     # --------------------------------------
-    # PRESERVE OLD ARTICLES
+    # PRESERVE OLD CANDIDATES
     # --------------------------------------
 
     existing_candidates = {}
@@ -183,15 +193,14 @@ def main():
         "candidates", []
     ):
 
-        article_url = item.get("url")
+        url = item.get("url")
 
-        if not article_url:
+        if not url:
             continue
 
-        # Preserve existing article data
         item.setdefault(
             "id",
-            generate_id(article_url)
+            generate_id(url)
         )
 
         item.setdefault(
@@ -214,87 +223,79 @@ def main():
             False
         )
 
-        existing_candidates[
-            article_url
-        ] = item
+        existing_candidates[url] = item
 
 
     print(
-        f"Previously saved articles: "
+        f"Existing candidates: "
         f"{len(existing_candidates)}"
     )
 
 
     # --------------------------------------
-    # FETCH RSS FEEDS
+    # READ ALL RSS SOURCES
     # --------------------------------------
 
-    new_articles = []
+    discovered_articles = []
 
     successful_feeds = 0
 
-    for name, url in FEEDS.items():
+    failed_feeds = 0
+
+    for source_name, feed_url in FEEDS.items():
 
         try:
 
             articles = fetch_feed(
-                name,
-                url
+                source_name,
+                feed_url
             )
 
-            new_articles.extend(
+            discovered_articles.extend(
                 articles
             )
 
             successful_feeds += 1
 
-            print(
-                f"Successfully read {name}"
-            )
-
         except Exception as error:
 
+            failed_feeds += 1
+
             print(
-                f"Feed error ({name}): {error}"
+                f"ERROR reading {source_name}: {error}"
             )
 
 
     # --------------------------------------
-    # PROCESS ARTICLES
+    # PROCESS DISCOVERED ARTICLES
     # --------------------------------------
 
     new_count = 0
 
     duplicate_count = 0
 
-    for article in new_articles:
+    for article in discovered_articles:
 
-        article_url = article["url"]
+        url = article["url"]
 
 
-        # Already discovered
-        if article_url in existing_candidates:
+        # Existing article
+        if url in existing_candidates:
 
-            existing = existing_candidates[
-                article_url
-            ]
+            existing = existing_candidates[url]
 
-            # Update last seen
             existing["last_seen"] = run_time
 
-            # Preserve original ID
             existing.setdefault(
                 "id",
-                generate_id(article_url)
+                generate_id(url)
             )
 
-            # Preserve first discovered date
             existing.setdefault(
                 "first_discovered",
                 run_time
             )
 
-            # Preserve existing status
             existing.setdefault(
                 "status",
                 "discovered"
@@ -312,12 +313,10 @@ def main():
             )
 
 
-        # Newly discovered article
+        # New article
         else:
 
-            article["id"] = generate_id(
-                article_url
-            )
+            article["id"] = generate_id(url)
 
             article["first_discovered"] = (
                 run_time
@@ -335,19 +334,17 @@ def main():
                 False
             )
 
-            existing_candidates[
-                article_url
-            ] = article
+            existing_candidates[url] = article
 
             new_count += 1
 
             print(
-                f"NEW ARTICLE: {article['title']}"
+                f"NEW: {article['title']}"
             )
 
 
     # --------------------------------------
-    # SAVE OUTPUT
+    # CREATE OUTPUT
     # --------------------------------------
 
     output = {
@@ -363,16 +360,20 @@ def main():
     }
 
 
-    # Save only if the JSON can be created
-    json_output = json.dumps(
-        output,
-        indent=2,
-        ensure_ascii=False
-    )
+    # --------------------------------------
+    # SAVE JSON
+    # --------------------------------------
 
     OUTPUT_FILE.write_text(
-        json_output,
+
+        json.dumps(
+            output,
+            indent=2,
+            ensure_ascii=False
+        ),
+
         encoding="utf-8"
+
     )
 
 
@@ -380,33 +381,34 @@ def main():
     # SUMMARY
     # --------------------------------------
 
-    print("\n================================")
+    print("\n===================================")
 
-    print("DISCOVERY SUMMARY")
+    print("CAR NEWS DISCOVERY SUMMARY")
 
-    print(f"Successful RSS feeds: {successful_feeds}")
+    print(f"Feeds successful: {successful_feeds}")
+
+    print(f"Feeds failed: {failed_feeds}")
 
     print(f"New articles: {new_count}")
 
-    print(f"Duplicates detected: {duplicate_count}")
+    print(f"Duplicates: {duplicate_count}")
 
     print(
-        f"Total saved articles: "
+        f"Total candidates: "
         f"{len(existing_candidates)}"
     )
 
-    print(
-        f"Last checked: {run_time}"
-    )
+    print("Output: car_candidates.json")
 
-    print(
-        f"Output file: {OUTPUT_FILE}"
-    )
+    print("Discovery completed!")
 
-    print("Discovery completed successfully!")
+    print("===================================")
 
-    print("================================")
 
+# ==========================================
+# EXECUTION
+# ==========================================
 
 if __name__ == "__main__":
+
     main()
