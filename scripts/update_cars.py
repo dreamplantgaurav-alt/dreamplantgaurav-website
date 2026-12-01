@@ -14,7 +14,7 @@ from pathlib import Path
 
 FEEDS = {
     "GaadiWaadi": "https://gaadiwaadi.com/feed/",
-    "Autocar India": "https://www.autocarindia.com/rss/all"
+    "HT Auto": "https://auto.hindustantimes.com/rss/auto/cars"
 }
 
 
@@ -82,7 +82,7 @@ def fetch_feed(name, url):
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "DreamPlantGaurav/1.0"
+            "User-Agent": "Mozilla/5.0 DreamPlantGaurav/1.0"
         }
     )
 
@@ -161,7 +161,6 @@ def main():
 
     print("Starting car news discovery...")
 
-
     # --------------------------------------
     # LOAD EXISTING DATA
     # --------------------------------------
@@ -181,7 +180,6 @@ def main():
             "discovery_only": True,
             "candidates": []
         }
-
 
     # --------------------------------------
     # PRESERVE OLD CANDIDATES
@@ -225,12 +223,10 @@ def main():
 
         existing_candidates[url] = item
 
-
     print(
         f"Existing candidates: "
         f"{len(existing_candidates)}"
     )
-
 
     # --------------------------------------
     # READ ALL RSS SOURCES
@@ -265,7 +261,6 @@ def main():
                 f"ERROR reading {source_name}: {error}"
             )
 
-
     # --------------------------------------
     # PROCESS DISCOVERED ARTICLES
     # --------------------------------------
@@ -277,7 +272,6 @@ def main():
     for article in discovered_articles:
 
         url = article["url"]
-
 
         # Existing article
         if url in existing_candidates:
@@ -312,27 +306,18 @@ def main():
                 f"DUPLICATE: {article['title']}"
             )
 
-
         # New article
         else:
 
             article["id"] = generate_id(url)
 
-            article["first_discovered"] = (
-                run_time
-            )
+            article["first_discovered"] = run_time
 
-            article["last_seen"] = (
-                run_time
-            )
+            article["last_seen"] = run_time
 
-            article["status"] = (
-                "discovered"
-            )
+            article["status"] = "discovered"
 
-            article["india_launch_confirmed"] = (
-                False
-            )
+            article["india_launch_confirmed"] = False
 
             existing_candidates[url] = article
 
@@ -341,7 +326,6 @@ def main():
             print(
                 f"NEW: {article['title']}"
             )
-
 
     # --------------------------------------
     # CREATE OUTPUT
@@ -359,7 +343,6 @@ def main():
 
     }
 
-
     # --------------------------------------
     # SAVE JSON
     # --------------------------------------
@@ -375,7 +358,6 @@ def main():
         encoding="utf-8"
 
     )
-
 
     # --------------------------------------
     # SUMMARY
