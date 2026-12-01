@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>dreamplantgaurav | New Cars News & Videos</title>
-<meta name="description" content="Explore dreamplantgaurav videos, new cars news, launches, reviews and automotive updates.">
+<title>DREAMPLANTGAURAV | Official Channel Website</title>
+<meta name="description" content="Official DREAMPLANTGAURAV website. Explore YouTube videos, fitness, transformation, motivation and latest new car news.">
 <meta name="theme-color" content="#080b10">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,18 @@
   --red:#ff3535;
   --border:#242e3a;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth;scroll-padding-top:90px}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
 body {
   background:var(--bg);
   color:var(--text);
@@ -33,19 +43,35 @@ body {
   line-height:1.7;
   overflow-x:hidden;
 }
-a {color:inherit;text-decoration:none}
-img {max-width:100%;display:block}
-.container {width:min(1250px,92%);margin:auto}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+img {
+  max-width:100%;
+  display:block;
+}
+
+/* FULL WIDTH LAYOUT */
+.container {
+  width:96%;
+  max-width:1800px;
+  margin-left:auto;
+  margin-right:auto;
+}
 
 /* NAVIGATION */
 .navbar {
   position:sticky;
   top:0;
   z-index:1000;
-  background:rgba(8,11,16,.96);
+  background:rgba(8,11,16,.97);
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--border);
 }
+
 .nav-inner {
   min-height:75px;
   display:flex;
@@ -53,19 +79,34 @@ img {max-width:100%;display:block}
   justify-content:space-between;
   gap:20px;
 }
-.brand {display:flex;align-items:center;gap:12px}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+
 .brand-logo {
-  width:46px;height:46px;
+  width:46px;
+  height:46px;
   border-radius:9px;
   object-fit:cover;
 }
+
 .brand-name {
   font-family:'Oswald',sans-serif;
   font-size:23px;
   font-weight:600;
   letter-spacing:1px;
 }
-.nav-links {display:flex;align-items:center;gap:25px}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
 .nav-links a {
   color:#b7c1cb;
   font-size:11px;
@@ -73,7 +114,11 @@ img {max-width:100%;display:block}
   text-transform:uppercase;
   letter-spacing:.7px;
 }
-.nav-links a:hover {color:white}
+
+.nav-links a:hover {
+  color:white;
+}
+
 .nav-subscribe {
   background:var(--red);
   color:white!important;
@@ -82,43 +127,71 @@ img {max-width:100%;display:block}
 }
 
 /* HERO */
-.hero {padding:40px 0}
+.hero {
+  padding:35px 0;
+}
+
 .hero-banner {
   background:
     radial-gradient(circle at 80% 20%,rgba(255,53,53,.15),transparent 35%),
     linear-gradient(120deg,#111720,#090c11);
   border:1px solid var(--border);
   border-radius:14px;
-  padding:38px;
+  padding:42px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:25px;
 }
-.hero-content {max-width:750px}
-.hero-label {
-  color:var(--red);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
+
+.hero-content {
+  max-width:1100px;
 }
+
 .hero h1 {
   font-family:'Oswald',sans-serif;
-  font-size:clamp(36px,5vw,60px);
-  line-height:1.12;
-  margin:10px 0;
+  font-size:clamp(42px,6vw,82px);
+  line-height:1.05;
+  margin:0;
   font-weight:700;
+  letter-spacing:1px;
+  white-space:nowrap;
 }
-.hero h1 span {color:var(--red)}
-.hero p {color:var(--muted);max-width:600px;font-size:13px}
+
+.hero h1 span {
+  color:var(--green);
+}
+
+.hero-label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-top:9px;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:750px;
+  font-size:13px;
+  margin-top:13px;
+}
+
 .hero-logo {
-  width:125px;height:125px;min-width:125px;
-  object-fit:cover;border-radius:14px;
+  width:115px;
+  height:115px;
+  min-width:115px;
+  object-fit:cover;
+  border-radius:14px;
 }
 
 /* SECTIONS */
-.section {padding:38px 0 55px}
+.section {
+  padding:38px 0 55px;
+}
+
 .section-heading {
   display:flex;
   justify-content:space-between;
@@ -126,6 +199,7 @@ img {max-width:100%;display:block}
   gap:15px;
   margin-bottom:25px;
 }
+
 .section-title {
   font-family:'Oswald',sans-serif;
   font-size:clamp(27px,4vw,38px);
@@ -133,45 +207,65 @@ img {max-width:100%;display:block}
   line-height:1.2;
   text-transform:uppercase;
 }
-.green {color:var(--green)}
-.red {color:var(--red)}
+
+.green {
+  color:var(--green);
+}
+
+.red {
+  color:var(--red);
+}
+
 .section-subtitle {
   font-size:12px;
   color:var(--muted);
   margin-top:5px;
 }
+
 .section-count {
   color:var(--muted);
   font-size:11px;
   font-weight:700;
   white-space:nowrap;
 }
-.cars-section,.videos-section {border-top:1px solid var(--border)}
+
+.cars-section,
+.videos-section {
+  border-top:1px solid var(--border);
+}
 
 /* CAR NEWS */
 .cars-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px;
 }
+
 .car-card {
   background:var(--card);
   border:1px solid var(--border);
   border-radius:10px;
   overflow:hidden;
   transition:.25s;
+  min-width:0;
 }
+
 .car-card:hover {
   transform:translateY(-4px);
   border-color:#465463;
 }
+
 .car-card-image {
   width:100%;
   aspect-ratio:16/9;
   object-fit:cover;
   background:#171e27;
 }
-.car-card-content {padding:17px}
+
+.car-card-content {
+  padding:17px;
+}
+
 .car-tag {
   color:var(--green);
   font-family:'Oswald',sans-serif;
@@ -179,6 +273,7 @@ img {max-width:100%;display:block}
   text-transform:uppercase;
   letter-spacing:1px;
 }
+
 .car-card h3 {
   font-size:14px;
   font-weight:800;
@@ -189,17 +284,20 @@ img {max-width:100%;display:block}
   -webkit-box-orient:vertical;
   overflow:hidden;
 }
+
 .car-card p {
   font-size:11px;
   color:var(--muted);
   margin-bottom:12px;
 }
+
 .car-link {
   color:var(--green);
   font-size:11px;
   font-weight:800;
   text-transform:uppercase;
 }
+
 .empty-message {
   grid-column:1/-1;
   text-align:center;
@@ -209,6 +307,7 @@ img {max-width:100%;display:block}
   border-radius:10px;
   color:var(--muted);
 }
+
 .empty-message strong {
   color:white;
   display:block;
@@ -222,6 +321,7 @@ img {max-width:100%;display:block}
   gap:18px;
   margin-bottom:25px;
 }
+
 .search-box input {
   width:100%;
   padding:15px 18px;
@@ -233,9 +333,21 @@ img {max-width:100%;display:block}
   font-family:'Montserrat',sans-serif;
   font-size:13px;
 }
-.search-box input:focus {border-color:#657384}
-.search-box input::placeholder {color:#778492}
-.categories {display:flex;gap:9px;flex-wrap:wrap}
+
+.search-box input:focus {
+  border-color:#657384;
+}
+
+.search-box input::placeholder {
+  color:#778492;
+}
+
+.categories {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
 .category-btn {
   background:#111720;
   color:#aeb9c5;
@@ -248,7 +360,9 @@ img {max-width:100%;display:block}
   cursor:pointer;
   transition:.2s;
 }
-.category-btn:hover,.category-btn.active {
+
+.category-btn:hover,
+.category-btn.active {
   background:var(--red);
   color:white;
   border-color:var(--red);
@@ -257,38 +371,49 @@ img {max-width:100%;display:block}
 /* VIDEOS */
 .videos-grid {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:20px;
 }
+
 .video-card {
   background:var(--card);
   border:1px solid var(--border);
   border-radius:9px;
   overflow:hidden;
   transition:.25s;
+  min-width:0;
 }
+
 .video-card:hover {
   transform:translateY(-4px);
   border-color:#465463;
 }
+
 .video-thumbnail {
   position:relative;
   aspect-ratio:16/9;
   background:#171e27;
   overflow:hidden;
 }
+
 .video-thumbnail img {
   width:100%;
   height:100%;
   object-fit:cover;
   transition:.3s;
 }
-.video-card:hover img {transform:scale(1.05)}
+
+.video-card:hover img {
+  transform:scale(1.05);
+}
+
 .play-icon {
   position:absolute;
-  top:50%;left:50%;
+  top:50%;
+  left:50%;
   transform:translate(-50%,-50%);
-  width:45px;height:45px;
+  width:45px;
+  height:45px;
   background:rgba(255,53,53,.95);
   border-radius:50%;
   display:flex;
@@ -297,7 +422,11 @@ img {max-width:100%;display:block}
   color:white;
   font-size:17px;
 }
-.video-content {padding:13px}
+
+.video-content {
+  padding:13px;
+}
+
 .video-content h3 {
   font-size:12px;
   line-height:1.65;
@@ -308,6 +437,7 @@ img {max-width:100%;display:block}
   -webkit-box-orient:vertical;
   overflow:hidden;
 }
+
 .video-category {
   color:var(--red);
   font-size:10px;
@@ -315,6 +445,7 @@ img {max-width:100%;display:block}
   text-transform:uppercase;
   letter-spacing:.7px;
 }
+
 .video-watch {
   display:block;
   margin-top:10px;
@@ -332,48 +463,181 @@ img {max-width:100%;display:block}
   color:var(--muted);
   font-size:11px;
 }
+
 .footer-brand {
   font-family:'Oswald',sans-serif;
   font-size:19px;
   color:white;
 }
 
-/* RESPONSIVE */
-@media(max-width:1000px) {
-  .videos-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cars-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+/* RESPONSIVE DESKTOP / LAPTOP */
+@media(max-width:1250px) {
+  .cars-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .videos-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
 }
-@media(max-width:700px) {
-  .nav-inner {min-height:65px}
-  .brand-name {font-size:18px}
-  .brand-logo {width:38px;height:38px}
-  .nav-links {gap:11px}
-  .nav-links a {font-size:9px}
-  .nav-subscribe {padding:8px 10px}
-  .hero {padding:25px 0}
-  .hero-banner {padding:22px}
-  .hero-logo {width:75px;min-width:75px;height:75px}
-  .hero p {font-size:12px}
-  .section {padding:28px 0 38px}
-  .cars-grid {gap:12px}
-  .car-card-content {padding:12px}
-  .car-card h3 {font-size:12px}
+
+@media(max-width:900px) {
+  .videos-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .cars-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .hero-banner {
+    padding:30px;
+  }
+
+  .hero h1 {
+    font-size:clamp(38px,6vw,60px);
+  }
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+  .container {
+    width:94%;
+  }
+
+  .nav-inner {
+    min-height:65px;
+    flex-wrap:wrap;
+    padding:9px 0;
+  }
+
+  .brand-name {
+    font-size:18px;
+  }
+
+  .brand-logo {
+    width:38px;
+    height:38px;
+  }
+
+  .nav-links {
+    gap:12px;
+    flex-wrap:wrap;
+  }
+
+  .nav-links a {
+    font-size:9px;
+  }
+
+  .nav-subscribe {
+    padding:8px 10px;
+  }
+
+  .hero {
+    padding:23px 0;
+  }
+
+  .hero-banner {
+    padding:22px;
+    gap:12px;
+  }
+
+  .hero h1 {
+    font-size:clamp(30px,7vw,45px);
+    white-space:normal;
+  }
+
+  .hero-label {
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .hero-logo {
+    width:65px;
+    min-width:65px;
+    height:65px;
+  }
+
+  .hero p {
+    font-size:12px;
+  }
+
+  .section {
+    padding:28px 0 38px;
+  }
+
+  .cars-grid {
+    gap:12px;
+  }
+
+  .car-card-content {
+    padding:12px;
+  }
+
+  .car-card h3 {
+    font-size:12px;
+  }
+
   .videos-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
   }
-  .video-content {padding:10px}
-  .video-content h3 {font-size:11px}
+
+  .video-content {
+    padding:10px;
+  }
+
+  .video-content h3 {
+    font-size:11px;
+  }
 }
+
 @media(max-width:430px) {
-  .nav-links {gap:8px}
-  .nav-links a {font-size:8px}
-  .brand-name {font-size:16px}
-  .hero-banner {padding:18px}
-  .hero-logo {width:60px;min-width:60px;height:60px}
-  .hero h1 {font-size:34px}
-  .section-title {font-size:25px}
-  .category-btn {padding:8px 10px;font-size:10px}
+  .nav-links {
+    gap:8px;
+  }
+
+  .nav-links a {
+    font-size:8px;
+  }
+
+  .brand-name {
+    font-size:16px;
+  }
+
+  .hero-banner {
+    padding:17px;
+  }
+
+  .hero-logo {
+    width:55px;
+    min-width:55px;
+    height:55px;
+  }
+
+  .hero h1 {
+    font-size:30px;
+  }
+
+  .section-title {
+    font-size:25px;
+  }
+
+  .category-btn {
+    padding:8px 10px;
+    font-size:10px;
+  }
+}
+
+@media(max-width:350px) {
+  .cars-grid,
+  .videos-grid {
+    grid-template-columns:1fr;
+  }
+
+  .nav-links {
+    gap:7px;
+  }
 }
 </style>
 </head>
@@ -384,8 +648,8 @@ img {max-width:100%;display:block}
 <nav class="navbar">
   <div class="container nav-inner">
     <a href="#home" class="brand">
-      <img src="logo.jpeg" class="brand-logo" alt="dreamplantgaurav logo">
-      <span class="brand-name">dreamplantgaurav</span>
+      <img src="logo.jpeg" class="brand-logo" alt="DREAMPLANTGAURAV logo">
+      <span class="brand-name">DREAMPLANTGAURAV</span>
     </a>
 
     <div class="nav-links">
@@ -403,14 +667,16 @@ img {max-width:100%;display:block}
   <div class="container">
     <div class="hero-banner">
       <div class="hero-content">
-        <span class="hero-label">Official Channel Website</span>
-        <h1>DREAM<br><span>PLANTGAURAV</span></h1>
+        <h1>DREAMPLANTGAURAV</h1>
+        <span class="hero-label">OFFICIAL CHANNEL</span>
+
         <p>
           Explore videos, fitness, transformation, motivation,
           lifestyle and the latest automotive updates — all in one place.
         </p>
       </div>
-      <img src="logo.jpeg" alt="dreamplantgaurav logo" class="hero-logo">
+
+      <img src="logo.jpeg" alt="DREAMPLANTGAURAV logo" class="hero-logo">
     </div>
   </div>
 </header>
@@ -441,7 +707,7 @@ img {max-width:100%;display:block}
       <div>
         <h2 class="section-title"><span class="red">Latest</span> Videos</h2>
         <p class="section-subtitle">
-          Watch videos from the dreamplantgaurav YouTube channel
+          Watch videos from the DREAMPLANTGAURAV YouTube channel
         </p>
       </div>
       <span class="section-count" id="videoCount"></span>
@@ -472,8 +738,9 @@ img {max-width:100%;display:block}
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container">
-    <div class="footer-brand">dreamplantgaurav</div>
-    <p>All Rights Reserved © <span id="year"></span> dreamplantgaurav</p>
+    <div class="footer-brand">DREAMPLANTGAURAV</div>
+    <p>OFFICIAL CHANNEL</p>
+    <p>All Rights Reserved © <span id="year"></span> DREAMPLANTGAURAV</p>
   </div>
 </footer>
 
@@ -526,6 +793,7 @@ function getVideoThumbnail(video) {
 function getVideoUrl(video) {
   if (video.url) return video.url;
   const id = getVideoId(video);
+
   return id
     ? `https://www.youtube.com/watch?v=${id}`
     : YOUTUBE_CHANNEL;
@@ -549,6 +817,7 @@ async function loadVideos() {
   } catch (error) {
     console.error("Videos loading error:", error);
     videoCount.textContent = "Loading error";
+
     videosGrid.innerHTML = `
       <div class="empty-message">
         <strong>Videos could not load.</strong>
@@ -639,14 +908,14 @@ async function loadCarsNews() {
       throw new Error("candidates array missing from JSON.");
     }
 
-    // Show discovered and approved news.
-    // Hide only rejected and duplicate entries.
     const visibleNews = data.candidates.filter(item => {
       if (!item || typeof item !== "object") return false;
 
       const status = String(item.status || "discovered").toLowerCase();
+
       const validTitle =
         typeof item.title === "string" && item.title.trim().length > 0;
+
       const validUrl =
         typeof item.url === "string" && /^https?:\/\//i.test(item.url);
 
@@ -661,6 +930,7 @@ async function loadCarsNews() {
   } catch (error) {
     console.error("Cars News loading error:", error);
     carCount.textContent = "News loading error";
+
     carsGrid.innerHTML = `
       <div class="empty-message">
         <strong>New Cars News could not load.</strong>
