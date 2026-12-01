@@ -3,6 +3,8 @@ import json
 import urllib.request
 import xml.etree.ElementTree as ET
 import hashlib
+import re
+import html
 
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,27 +24,67 @@ FEEDS = {
 # FILTER KEYWORDS
 # ==========================================
 
-KEYWORDS = [
+LAUNCH_KEYWORDS = [
     "upcoming",
     "launch",
     "launching",
+    "launched",
     "will launch",
     "to launch",
     "debut",
+    "debuted",
     "new car",
-    "facelift"
+    "facelift",
+    "unveiled",
+    "revealed",
+    "spied",
+    "spy shots",
+    "testing"
 ]
+
+
+# Car-related words.
+# Word boundaries prevent "ev" matching inside "revealed".
 
 CAR_KEYWORDS = [
     "car",
+    "cars",
     "suv",
+    "suvs",
     "hatchback",
     "sedan",
+    "sedans",
     "mpv",
+    "mpvs",
+    "electric car",
+    "electric cars",
+    "electric suv",
     "electric vehicle",
-    "ev",
     "automobile",
-    "vehicle"
+    "automobiles",
+    "four wheeler",
+    "four-wheeler",
+    "ev"
+]
+
+
+# Bike and scooter exclusion keywords.
+
+BIKE_KEYWORDS = [
+    "motorcycle",
+    "motorcycles",
+    "motorbike",
+    "motorbikes",
+    "bike",
+    "bikes",
+    "scooter",
+    "scooters",
+    "scooty",
+    "two-wheeler",
+    "two wheeler",
+    "electric scooter",
+    "electric motorcycle",
+    "electric bike"
 ]
 
 
@@ -51,6 +93,7 @@ CAR_KEYWORDS = [
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 OUTPUT_FILE = BASE_DIR / "car_candidates.json"
 
 
@@ -59,13 +102,33 @@ OUTPUT_FILE = BASE_DIR / "car_candidates.json"
 # ==========================================
 
 def current_time():
-    return datetime.now(timezone.utc).isoformat()
+
+    return datetime.now(
+        timezone.utc
+    ).isoformat()
 
 
 def generate_id(url):
+
     return hashlib.sha256(
         url.encode("utf-8")
     ).hexdigest()[:12]
+
+
+def contains_keyword(text, keywords):
+
+    for keyword in keywords:
+
+        pattern = (
+            r"(?<!\w)"
+            + re.escape(keyword)
+            + r"(?!\w)"
+        )
+
+        if re.search(pattern, text):
+            return True
+
+    return False
 
 
 # ==========================================
@@ -111,25 +174,44 @@ def fetch_feed(name, url):
             default=""
         ).strip()
 
+        # Decode HTML entities in titles.
+
+        title = html.unescape(title)
+
         title_lower = title.lower()
 
-        is_launch_news = any(
-            keyword in title_lower
-            for keyword in KEYWORDS
+        is_launch_news = contains_keyword(
+            title_lower,
+            LAUNCH_KEYWORDS
         )
 
-        is_car_news = any(
-            keyword in title_lower
-            for keyword in CAR_KEYWORDS
+        is_car_news = contains_keyword(
+            title_lower,
+            CAR_KEYWORDS
         )
 
-        if is_launch_news and is_car_news and link:
+        is_bike_news = contains_keyword(
+            title_lower,
+            BIKE_KEYWORDS
+        )
+
+        if (
+            is_launch_news
+            and is_car_news
+            and not is_bike_news
+            and link
+        ):
 
             results.append({
+
                 "title": title,
+
                 "url": link,
+
                 "published": pub_date,
+
                 "source": name
+
             })
 
     print(
@@ -175,23 +257,45 @@ def main():
 
     existing_candidates = {}
 
-    for item in old_data.get("candidates", []):
+    for item in old_data.get(
+        "candidates", []
+    ):
 
         url = item.get("url")
 
         if not url:
             continue
 
-        item.setdefault("id", generate_id(url))
-        item.setdefault("first_discovered", run_time)
-        item.setdefault("last_seen", run_time)
-        item.setdefault("status", "discovered")
-        item.setdefault("india_launch_confirmed", False)
+        item.setdefault(
+            "id",
+            generate_id(url)
+        )
+
+        item.setdefault(
+            "first_discovered",
+            run_time
+        )
+
+        item.setdefault(
+            "last_seen",
+            run_time
+        )
+
+        item.setdefault(
+            "status",
+            "discovered"
+        )
+
+        item.setdefault(
+            "india_launch_confirmed",
+            False
+        )
 
         existing_candidates[url] = item
 
     print(
-        f"Existing candidates: {len(existing_candidates)}"
+        f"Existing candidates: "
+        f"{len(existing_candidates)}"
     )
 
     # --------------------------------------
@@ -201,6 +305,7 @@ def main():
     discovered_articles = []
 
     successful_feeds = 0
+
     failed_feeds = 0
 
     for source_name, feed_url in FEEDS.items():
@@ -212,7 +317,10 @@ def main():
                 feed_url
             )
 
-            discovered_articles.extend(articles)
+            discovered_articles.extend(
+                articles
+            )
+
             successful_feeds += 1
 
         except Exception as error:
@@ -228,6 +336,7 @@ def main():
     # --------------------------------------
 
     new_count = 0
+
     duplicate_count = 0
 
     for article in discovered_articles:
@@ -235,16 +344,32 @@ def main():
         url = article["url"]
 
         # Existing article
+
         if url in existing_candidates:
 
             existing = existing_candidates[url]
 
             existing["last_seen"] = run_time
 
-            existing.setdefault("id", generate_id(url))
-            existing.setdefault("first_discovered", run_time)
-            existing.setdefault("status", "discovered")
-            existing.setdefault("india_launch_confirmed", False)
+            existing.setdefault(
+                "id",
+                generate_id(url)
+            )
+
+            existing.setdefault(
+                "first_discovered",
+                run_time
+            )
+
+            existing.setdefault(
+                "status",
+                "discovered"
+            )
+
+            existing.setdefault(
+                "india_launch_confirmed",
+                False
+            )
 
             duplicate_count += 1
 
@@ -253,12 +378,17 @@ def main():
             )
 
         # New article
+
         else:
 
             article["id"] = generate_id(url)
+
             article["first_discovered"] = run_time
+
             article["last_seen"] = run_time
+
             article["status"] = "discovered"
+
             article["india_launch_confirmed"] = False
 
             existing_candidates[url] = article
@@ -274,9 +404,15 @@ def main():
     # --------------------------------------
 
     output = {
+
         "last_checked": run_time,
+
         "discovery_only": True,
-        "candidates": list(existing_candidates.values())
+
+        "candidates": list(
+            existing_candidates.values()
+        )
+
     }
 
     # --------------------------------------
@@ -284,12 +420,15 @@ def main():
     # --------------------------------------
 
     OUTPUT_FILE.write_text(
+
         json.dumps(
             output,
             indent=2,
             ensure_ascii=False
         ),
+
         encoding="utf-8"
+
     )
 
     # --------------------------------------
@@ -297,11 +436,15 @@ def main():
     # --------------------------------------
 
     print("\n===================================")
+
     print("CAR NEWS DISCOVERY SUMMARY")
 
     print(f"Feeds successful: {successful_feeds}")
+
     print(f"Feeds failed: {failed_feeds}")
+
     print(f"New articles: {new_count}")
+
     print(f"Duplicates: {duplicate_count}")
 
     print(
@@ -310,6 +453,7 @@ def main():
     )
 
     print("Output: car_candidates.json")
+
     print("Discovery completed!")
 
     print("===================================")
@@ -320,4 +464,5 @@ def main():
 # ==========================================
 
 if __name__ == "__main__":
+
     main()
