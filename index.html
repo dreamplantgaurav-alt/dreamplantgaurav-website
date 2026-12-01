@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +7,7 @@
 <title>dreamplantgaurav | New Cars News & Videos</title>
 <meta name="description" content="Explore dreamplantgaurav videos, car news, launches, reviews and automotive updates.">
 <meta name="theme-color" content="#061126">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,6 +22,7 @@
   --blue:#078cff;
   --cyan:#16d5ff;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
@@ -28,7 +30,7 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .container{width:min(1420px,92%);margin:auto}
 
-.navbar{position:sticky;top:0;z-index:20;background:rgba(4,11,25,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navbar{position:sticky;top:0;z-index:20;background:rgba(4,11,25,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-logo{width:50px;height:50px;object-fit:cover;border-radius:12px;border:1px solid #244c7c}
@@ -64,6 +66,7 @@ img{max-width:100%;display:block}
 .car-visual{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#168dff77,transparent 60%),linear-gradient(130deg,#173d70,#07162d)}
 .car-visual:after{content:"";position:absolute;left:8%;right:8%;bottom:24px;height:2px;background:linear-gradient(90deg,transparent,#2bdcff,transparent)}
 .car-emoji{font-size:76px;filter:drop-shadow(0 10px 8px #0009)}
+.car-card-image{width:100%;height:150px;object-fit:cover;background:#102447}
 .car-card-content{padding:16px}
 .car-tag{color:#6edcff;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
 .car-card h3{font-size:14px;line-height:1.5;margin:8px 0 13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -72,4 +75,369 @@ img{max-width:100%;display:block}
 .empty-message{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed #2a4d78;border-radius:14px;color:var(--muted);background:#0a1730}
 
 .video-controls{display:grid;gap:15px;margin-bottom:22px}
-.search-box input{width:100%;padding:14px 17px;border-radius:10px;background:#0b1730;border:1px solid #24466f;color:white;font:inherit;font-size
+.search-box input{width:100%;padding:14px 17px;border-radius:10px;background:#0b1730;border:1px solid #24466f;color:white;font:inherit;font-size:13px;outline:none}
+.search-box input:focus{border-color:var(--cyan)}
+.categories{display:flex;gap:9px;flex-wrap:wrap}
+.category-btn{background:#0b1730;color:#aebed5;border:1px solid #24466f;padding:9px 15px;border-radius:30px;font-size:11px;font-weight:800;cursor:pointer}
+.category-btn:hover,.category-btn.active{background:linear-gradient(110deg,#087cff,#08bfff);color:white;border-color:transparent}
+.video-card{background:linear-gradient(155deg,#102447,#09162c);border:1px solid #1d4779;border-radius:14px;overflow:hidden;transition:.22s;min-width:0}
+.video-thumbnail{position:relative;aspect-ratio:16/9;background:#102447;overflow:hidden}
+.video-thumbnail img{width:100%;height:100%;object-fit:cover}
+.play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:45px;height:45px;background:#078cffed;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:17px}
+.video-content{padding:13px}
+.video-content h3{font-size:12px;line-height:1.6;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.video-category{color:#6edcff;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.7px}
+.video-watch{display:block;margin-top:10px;font-size:10px;color:#aabbd2;font-weight:800}
+
+.footer{border-top:1px solid var(--line);margin-top:15px;padding:30px 0;text-align:center;color:var(--muted);font-size:11px}
+.footer-brand{font-size:19px;font-weight:900;color:white}
+
+@media(max-width:1000px){
+  .videos-grid,.cars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .nav-inner{min-height:65px}
+  .brand-name{font-size:16px}
+  .brand-logo{width:38px;height:38px}
+  .nav-links{gap:10px}
+  .nav-links a{font-size:9px}
+  .nav-links .subscribe{padding:8px 10px}
+  .hero{padding:20px 0}
+  .hero-banner{padding:22px;min-height:300px}
+  .hero-logo{width:70px;height:70px;right:5%}
+  .hero-copy{max-width:75%}
+  .hero p{font-size:12px}
+  .section{padding:28px 0 38px}
+  .cars-grid,.videos-grid{gap:12px}
+  .car-card-content,.video-content{padding:10px}
+  .car-card h3{font-size:12px}
+  .video-content h3{font-size:11px}
+}
+@media(max-width:430px){
+  .nav-links{gap:7px}
+  .nav-links a{font-size:8px}
+  .brand-name{font-size:14px}
+  .hero-banner{padding:17px}
+  .hero h1{font-size:36px}
+  .hero-logo{width:55px;height:55px}
+  .section-title{font-size:25px}
+  .category-btn{padding:8px 10px;font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <img src="logo.jpeg" class="brand-logo" alt="dreamplantgaurav logo">
+      <span class="brand-name">dreamplantgaurav</span>
+    </a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#cars">Cars News</a>
+      <a href="#videos">Videos</a>
+      <a href="https://www.youtube.com/channel/UCwVdIjX52McNvb2LNszhsFw" target="_blank" rel="noopener" class="subscribe">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container">
+    <div class="hero-banner">
+      <div class="hero-copy">
+        <span class="eyebrow">Official Channel Website</span>
+        <h1>DREAM<span>PLANTGAURAV</span></h1>
+        <p>Explore videos, fitness, transformation, motivation, lifestyle and the latest automotive updates — all in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">Explore Videos</a>
+          <a class="btn btn-secondary" href="#cars">Latest Cars News</a>
+        </div>
+      </div>
+      <img src="logo.jpeg" alt="dreamplantgaurav logo" class="hero-logo">
+    </div>
+  </div>
+</header>
+
+<section class="section" id="cars">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="kicker">Automotive Updates</div>
+        <h2 class="section-title"><span style="color:#16d5ff">New Cars</span> News</h2>
+        <p class="section-subtitle">New Launches · Upcoming Cars · EVs · Facelifts · Auto Updates</p>
+      </div>
+      <span class="section-count" id="carCount">Loading news...</span>
+    </div>
+    <div class="cars-grid" id="carsGrid">
+      <div class="empty-message">Loading latest automotive news...</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="videos">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="kicker">From Our YouTube Channel</div>
+        <h2 class="section-title"><span style="color:#16d5ff">Latest</span> Videos</h2>
+        <p class="section-subtitle">Watch videos from the dreamplantgaurav YouTube channel</p>
+      </div>
+      <span class="section-count" id="videoCount"></span>
+    </div>
+
+    <div class="video-controls">
+      <div class="search-box">
+        <input type="search" id="videoSearch" placeholder="Search videos..." aria-label="Search videos">
+      </div>
+      <div class="categories" id="categories">
+        <button class="category-btn active" data-category="All Videos">All Videos</button>
+        <button class="category-btn" data-category="Fitness">Fitness</button>
+        <button class="category-btn" data-category="Transformation">Transformation</button>
+        <button class="category-btn" data-category="Motivation">Motivation</button>
+        <button class="category-btn" data-category="Lifestyle">Lifestyle</button>
+        <button class="category-btn" data-category="Travel">Travel</button>
+      </div>
+    </div>
+
+    <div class="videos-grid" id="videosGrid">
+      <div class="empty-message">Loading videos...</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">dreamplantgaurav</div>
+    <p>All Rights Reserved © <span id="year"></span> dreamplantgaurav</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const VIDEOS_JSON = "./videos.json";
+const CARS_JSON = "./car_candidates.json";
+const YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UCwVdIjX52McNvb2LNszhsFw";
+
+let allVideos = [];
+let selectedCategory = "All Videos";
+
+const videosGrid = document.getElementById("videosGrid");
+const videoSearch = document.getElementById("videoSearch");
+const videoCount = document.getElementById("videoCount");
+const carsGrid = document.getElementById("carsGrid");
+const carCount = document.getElementById("carCount");
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+function getVideoId(video) {
+  return video.videoId || video.id || "";
+}
+
+function getVideoTitle(video) {
+  return video.title || "Untitled Video";
+}
+
+function getVideoCategory(video) {
+  return video.category || "Lifestyle";
+}
+
+function getVideoThumbnail(video) {
+  const id = getVideoId(video);
+  return video.thumbnail ||
+    video.thumbnailUrl ||
+    (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "logo.jpeg");
+}
+
+function getVideoUrl(video) {
+  if (video.url) return video.url;
+  const id = getVideoId(video);
+  return id ? `https://www.youtube.com/watch?v=${id}` : YOUTUBE_CHANNEL;
+}
+
+async function loadVideos() {
+  try {
+    const response = await fetch(VIDEOS_JSON,{cache:"no-store"});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+
+    allVideos = Array.isArray(data)
+      ? data
+      : Array.isArray(data.videos)
+      ? data.videos
+      : [];
+
+    renderVideos();
+  } catch(error) {
+    console.error("Videos loading error:",error);
+    videoCount.textContent = "Loading error";
+    videosGrid.innerHTML = `
+      <div class="empty-message">
+        <strong>Videos could not load.</strong>
+        Please check videos.json.
+        <br><br>
+        <a href="${YOUTUBE_CHANNEL}" target="_blank" rel="noopener">Watch videos on YouTube →</a>
+      </div>`;
+  }
+}
+
+function renderVideos() {
+  const searchText = videoSearch.value.trim().toLowerCase();
+
+  const filteredVideos = allVideos.filter(video => {
+    const title = getVideoTitle(video).toLowerCase();
+    const category = getVideoCategory(video).toLowerCase();
+
+    const matchesSearch =
+      title.includes(searchText) || category.includes(searchText);
+
+    const matchesCategory =
+      selectedCategory === "All Videos" ||
+      category === selectedCategory.toLowerCase();
+
+    return matchesSearch && matchesCategory;
+  });
+
+  videoCount.textContent = `${filteredVideos.length} Videos`;
+
+  if (!filteredVideos.length) {
+    videosGrid.innerHTML = `
+      <div class="empty-message">
+        <strong>No videos found.</strong>
+        Try another search or category.
+      </div>`;
+    return;
+  }
+
+  videosGrid.innerHTML = filteredVideos.map(video => {
+    const title = escapeHTML(getVideoTitle(video));
+    const category = escapeHTML(getVideoCategory(video));
+    const thumbnail = escapeHTML(getVideoThumbnail(video));
+    const url = escapeHTML(getVideoUrl(video));
+
+    return `
+      <a class="video-card" href="${url}" target="_blank" rel="noopener">
+        <div class="video-thumbnail">
+          <img src="${thumbnail}" alt="${title}" loading="lazy"
+            onerror="this.src='logo.jpeg'">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-content">
+          <h3>${title}</h3>
+          <span class="video-category">${category}</span>
+          <span class="video-watch">▶ WATCH ON YOUTUBE</span>
+        </div>
+      </a>`;
+  }).join("");
+}
+
+videoSearch.addEventListener("input",renderVideos);
+
+document.querySelectorAll(".category-btn").forEach(button => {
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".category-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    renderVideos();
+  });
+});
+
+async function loadCarsNews() {
+  try {
+    const response = await fetch(CARS_JSON,{cache:"no-store"});
+    if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
+
+    const data = await response.json();
+
+    if (!data || !Array.isArray(data.candidates)) {
+      throw new Error("candidates array missing from JSON.");
+    }
+
+    // Automatically show discovered and approved news.
+    // Hide rejected and duplicate entries.
+    const news = data.candidates.filter(item => {
+      if (!item || typeof item !== "object") return false;
+
+      const status = String(item.status || "discovered").toLowerCase();
+      const validTitle =
+        typeof item.title === "string" && item.title.trim().length > 0;
+      const validUrl =
+        typeof item.url === "string" && /^https?:\/\//i.test(item.url);
+
+      return validTitle &&
+        validUrl &&
+        status !== "rejected" &&
+        status !== "duplicate";
+    });
+
+    renderCarNews(news);
+  } catch(error) {
+    console.error("Cars News loading error:",error);
+    carCount.textContent = "News loading error";
+    carsGrid.innerHTML = `
+      <div class="empty-message">
+        <strong>New Cars News could not load.</strong>
+        <br>${escapeHTML(error.message)}
+        <br><br>Please check car_candidates.json.
+      </div>`;
+  }
+}
+
+function renderCarNews(news) {
+  carCount.textContent = `${news.length} Updates`;
+
+  if (!news.length) {
+    carsGrid.innerHTML = `
+      <div class="empty-message">
+        <strong>No car news available right now.</strong>
+        New discovered news will appear here automatically when available.
+      </div>`;
+    return;
+  }
+
+  const displayNews = news.slice(0,12);
+
+  carsGrid.innerHTML = displayNews.map(item => {
+    const title = escapeHTML(item.title || "Automotive Update");
+    const url = escapeHTML(item.url || "#");
+    const source = escapeHTML(item.source || "Auto News");
+    const image = typeof item.image === "string" ? escapeHTML(item.image) : "";
+
+    return `
+      <article class="car-card">
+        ${
+          image
+            ? `<img class="car-card-image" src="${image}" alt="${title}" loading="lazy" onerror="this.style.display='none'">`
+            : `<div class="car-visual"><span class="car-emoji">🚘</span></div>`
+        }
+        <div class="car-card-content">
+          <span class="car-tag">${source}</span>
+          <h3>${title}</h3>
+          <p class="car-meta">Latest automotive news and updates</p>
+          <a class="car-link" href="${url}" target="_blank" rel="noopener">Read Full Story →</a>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+loadVideos();
+loadCarsNews();
+</script>
+
+</body>
+</html>
