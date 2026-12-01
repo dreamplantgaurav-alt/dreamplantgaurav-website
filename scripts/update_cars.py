@@ -1,13 +1,15 @@
 
+import hashlib
+import html
 import json
+import re
+import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-import hashlib
-import re
-import html
 
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 
 # ==========================================
@@ -16,7 +18,7 @@ from pathlib import Path
 
 FEEDS = {
     "GaadiWaadi": "https://gaadiwaadi.com/feed/",
-    "ZigWheels": "https://www.zigwheels.com/news.rss"
+    "ZigWheels": "https://www.zigwheels.com/news.rss",
 }
 
 
@@ -25,200 +27,205 @@ FEEDS = {
 # ==========================================
 
 LAUNCH_KEYWORDS = [
-    "upcoming",
-    "launch",
-    "launching",
-    "launched",
-    "will launch",
-    "to launch",
-    "debut",
-    "debuted",
-    "new car",
-    "facelift",
-    "unveiled",
-    "revealed",
-    "spied",
-    "spy shots",
-    "testing"
+    "launch", "launched", "launching",
+    "will launch", "to launch", "upcoming",
+    "debut", "debuted", "unveiled", "revealed",
+    "facelift", "spied", "spy shots", "testing",
+    "new car", "new suv", "new sedan",
+    "production begins", "production starts",
 ]
-
-
-# Car-related words.
-# Word boundaries prevent "ev" matching inside "revealed".
 
 CAR_KEYWORDS = [
-    "car",
-    "cars",
-    "suv",
-    "suvs",
-    "hatchback",
-    "sedan",
-    "sedans",
-    "mpv",
-    "mpvs",
-    "electric car",
-    "electric cars",
-    "electric suv",
-    "electric vehicle",
-    "automobile",
-    "automobiles",
-    "four wheeler",
-    "four-wheeler",
-    "ev"
+    "car", "cars", "suv", "suvs",
+    "sedan", "sedans", "hatchback",
+    "hatchbacks", "mpv", "mpvs",
+    "coupe", "crossover", "crossovers",
+    "electric vehicle", "automobile",
+    "automobiles", "four-wheeler",
+    "four wheeler", "pickup truck",
+    "plug-in hybrid", "phev",
 ]
 
-
-# Bike and scooter exclusion keywords.
-
-BIKE_KEYWORDS = [
-    "motorcycle",
-    "motorcycles",
-    "motorbike",
-    "motorbikes",
-    "bike",
-    "bikes",
-    "scooter",
-    "scooters",
-    "scooty",
-    "two-wheeler",
-    "two wheeler",
-    "electric scooter",
+BIKE_EXCLUSION_KEYWORDS = [
+    "motorcycle", "motorcycles",
+    "motorbike", "motorbikes",
+    "bike", "bikes",
+    "scooter", "scooters", "scooty",
+    "two-wheeler", "two wheeler",
+    "electric scooter", "electric bike",
     "electric motorcycle",
-    "electric bike"
+    "moped", "helmet",
+]
+
+IRRELEVANT_KEYWORDS = [
+    "iphone assembler",
+    "off-road helmet",
 ]
 
 
 # ==========================================
-# FILE PATH
+# FILE CONFIGURATION
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 OUTPUT_FILE = BASE_DIR / "car_candidates.json"
 
 
 # ==========================================
-# HELPER FUNCTIONS
+# HELPERS
 # ==========================================
 
 def current_time():
-
-    return datetime.now(
-        timezone.utc
-    ).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
-def generate_id(url):
-
-    return hashlib.sha256(
-        url.encode("utf-8")
-    ).hexdigest()[:12]
+def clean_title(value):
+    value = html.unescape(value or "")
+    value = html.unescape(value)
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def contains_keyword(text, keywords):
-
     for keyword in keywords:
-
         pattern = (
             r"(?<!\w)"
             + re.escape(keyword)
             + r"(?!\w)"
         )
-
         if re.search(pattern, text):
             return True
-
     return False
 
 
+def normalize_url(url):
+    try:
+        parts = urlsplit(url.strip())
+
+        tracking_prefixes = (
+            "utm_", "fbclid", "gclid",
+            "mc_cid", "mc_eid",
+        )
+
+        query = [
+            (key, value)
+            for key, value in parse_qsl(parts.query)
+            if not key.lower().startswith(tracking_prefixes)
+        ]
+
+        path = parts.path.rstrip("/") or "/"
+
+        return urlunsplit((
+            parts.scheme.lower(),
+            parts.netloc.lower(),
+            path,
+            urlencode(query),
+            "",
+        ))
+
+    except Exception:
+        return url.strip()
+
+
+def generate_id(url):
+    return hashlib.sha256(
+        url.encode("utf-8")
+    ).hexdigest()[:12]
+
+
+def is_relevant_car_article(title):
+    title = clean_title(title).lower()
+
+    if not contains_keyword(title, LAUNCH_KEYWORDS):
+        return False
+
+    if not contains_keyword(title, CAR_KEYWORDS):
+        return False
+
+    if contains_keyword(title, BIKE_EXCLUSION_KEYWORDS):
+        return False
+
+    if contains_keyword(title, IRRELEVANT_KEYWORDS):
+        return False
+
+    return True
+
+
 # ==========================================
-# FETCH RSS FEED
+# RSS FETCH
 # ==========================================
 
-def fetch_feed(name, url):
-
+def fetch_feed(name, feed_url):
     print(f"\nReading RSS: {name}")
 
     request = urllib.request.Request(
-        url,
+        feed_url,
         headers={
             "User-Agent": "Mozilla/5.0 DreamPlantGaurav/1.0"
-        }
+        },
     )
 
-    with urllib.request.urlopen(
-        request,
-        timeout=30
-    ) as response:
-
+    with urllib.request.urlopen(request, timeout=30) as response:
         xml_data = response.read()
 
     root = ET.fromstring(xml_data)
-
-    results = []
+    articles = []
 
     for item in root.findall(".//item"):
-
-        title = item.findtext(
-            "title",
-            default=""
-        ).strip()
+        title = clean_title(
+            item.findtext("title", default="")
+        )
 
         link = item.findtext(
-            "link",
-            default=""
+            "link", default=""
         ).strip()
 
-        pub_date = item.findtext(
-            "pubDate",
-            default=""
+        published = item.findtext(
+            "pubDate", default=""
         ).strip()
 
-        # Decode HTML entities in titles.
+        if not title or not link:
+            continue
 
-        title = html.unescape(title)
+        if not is_relevant_car_article(title):
+            continue
 
-        title_lower = title.lower()
+        articles.append({
+            "title": title,
+            "url": normalize_url(link),
+            "published": published,
+            "source": name,
+        })
 
-        is_launch_news = contains_keyword(
-            title_lower,
-            LAUNCH_KEYWORDS
+    print(f"{name}: {len(articles)} matching articles")
+    return articles
+
+
+# ==========================================
+# LOAD EXISTING JSON
+# ==========================================
+
+def load_existing_data():
+    if not OUTPUT_FILE.exists():
+        return []
+
+    try:
+        data = json.loads(
+            OUTPUT_FILE.read_text(encoding="utf-8")
+        )
+    except (json.JSONDecodeError, OSError) as error:
+        raise RuntimeError(
+            f"Cannot safely read existing JSON: {error}"
         )
 
-        is_car_news = contains_keyword(
-            title_lower,
-            CAR_KEYWORDS
-        )
+    if not isinstance(data, dict):
+        raise RuntimeError("Invalid JSON structure.")
 
-        is_bike_news = contains_keyword(
-            title_lower,
-            BIKE_KEYWORDS
-        )
+    candidates = data.get("candidates", [])
 
-        if (
-            is_launch_news
-            and is_car_news
-            and not is_bike_news
-            and link
-        ):
+    if not isinstance(candidates, list):
+        raise RuntimeError("Candidates must be a list.")
 
-            results.append({
-
-                "title": title,
-
-                "url": link,
-
-                "published": pub_date,
-
-                "source": name
-
-            })
-
-    print(
-        f"{name}: {len(results)} matching articles"
-    )
-
-    return results
+    return candidates
 
 
 # ==========================================
@@ -226,243 +233,123 @@ def fetch_feed(name, url):
 # ==========================================
 
 def main():
-
     run_time = current_time()
 
     print("Starting car news discovery...")
 
-    # --------------------------------------
-    # LOAD EXISTING DATA
-    # --------------------------------------
-
-    if OUTPUT_FILE.exists():
-
-        old_data = json.loads(
-            OUTPUT_FILE.read_text(
-                encoding="utf-8"
-            )
-        )
-
-    else:
-
-        old_data = {
-            "last_checked": None,
-            "discovery_only": True,
-            "candidates": []
-        }
-
-    # --------------------------------------
-    # PRESERVE OLD CANDIDATES
-    # --------------------------------------
-
-    existing_candidates = {}
-
-    for item in old_data.get(
-        "candidates", []
-    ):
-
-        url = item.get("url")
-
-        if not url:
-            continue
-
-        item.setdefault(
-            "id",
-            generate_id(url)
-        )
-
-        item.setdefault(
-            "first_discovered",
-            run_time
-        )
-
-        item.setdefault(
-            "last_seen",
-            run_time
-        )
-
-        item.setdefault(
-            "status",
-            "discovered"
-        )
-
-        item.setdefault(
-            "india_launch_confirmed",
-            False
-        )
-
-        existing_candidates[url] = item
-
-    print(
-        f"Existing candidates: "
-        f"{len(existing_candidates)}"
-    )
-
-    # --------------------------------------
-    # READ ALL RSS SOURCES
-    # --------------------------------------
+    old_candidates = load_existing_data()
+    print(f"Existing candidates: {len(old_candidates)}")
 
     discovered_articles = []
-
     successful_feeds = 0
-
     failed_feeds = 0
 
     for source_name, feed_url in FEEDS.items():
-
         try:
-
-            articles = fetch_feed(
-                source_name,
-                feed_url
-            )
-
-            discovered_articles.extend(
-                articles
-            )
-
+            articles = fetch_feed(source_name, feed_url)
+            discovered_articles.extend(articles)
             successful_feeds += 1
 
         except Exception as error:
-
             failed_feeds += 1
+            print(f"ERROR reading {source_name}: {error}")
 
-            print(
-                f"ERROR reading {source_name}: {error}"
-            )
+    # Protect existing data from incomplete feed results.
+    if successful_feeds == 0:
+        print("All feeds failed. Existing data preserved.")
+        sys.exit(1)
 
-    # --------------------------------------
-    # PROCESS DISCOVERED ARTICLES
-    # --------------------------------------
+    if failed_feeds > 0:
+        print(
+            "WARNING: At least one feed failed. "
+            "Existing candidates will NOT be cleaned this run."
+        )
+
+    candidates_by_url = {}
+    removed_count = 0
+
+    # Clean existing records only when every feed succeeded.
+    for item in old_candidates:
+        if not isinstance(item, dict):
+            if failed_feeds == 0:
+                removed_count += 1
+            continue
+
+        title = clean_title(item.get("title", ""))
+        url = normalize_url(item.get("url", ""))
+
+        if not url:
+            if failed_feeds == 0:
+                removed_count += 1
+                continue
+
+        if failed_feeds == 0 and not is_relevant_car_article(title):
+            removed_count += 1
+            continue
+
+        item["title"] = title
+        item["url"] = url
+
+        item.setdefault("id", generate_id(url))
+        item.setdefault("first_discovered", run_time)
+        item.setdefault("last_seen", run_time)
+        item.setdefault("status", "discovered")
+        item.setdefault("india_launch_confirmed", False)
+
+        if url not in candidates_by_url:
+            candidates_by_url[url] = item
+
+    print(f"Old invalid records removed: {removed_count}")
 
     new_count = 0
-
     duplicate_count = 0
 
     for article in discovered_articles:
-
         url = article["url"]
 
-        # Existing article
-
-        if url in existing_candidates:
-
-            existing = existing_candidates[url]
-
-            existing["last_seen"] = run_time
-
-            existing.setdefault(
-                "id",
-                generate_id(url)
-            )
-
-            existing.setdefault(
-                "first_discovered",
-                run_time
-            )
-
-            existing.setdefault(
-                "status",
-                "discovered"
-            )
-
-            existing.setdefault(
-                "india_launch_confirmed",
-                False
-            )
-
+        if url in candidates_by_url:
+            candidates_by_url[url]["last_seen"] = run_time
             duplicate_count += 1
-
-            print(
-                f"DUPLICATE: {article['title']}"
-            )
-
-        # New article
+            print(f"DUPLICATE: {article['title']}")
 
         else:
-
             article["id"] = generate_id(url)
-
             article["first_discovered"] = run_time
-
             article["last_seen"] = run_time
-
             article["status"] = "discovered"
-
             article["india_launch_confirmed"] = False
 
-            existing_candidates[url] = article
-
+            candidates_by_url[url] = article
             new_count += 1
-
-            print(
-                f"NEW: {article['title']}"
-            )
-
-    # --------------------------------------
-    # CREATE OUTPUT
-    # --------------------------------------
+            print(f"NEW: {article['title']}")
 
     output = {
-
         "last_checked": run_time,
-
         "discovery_only": True,
-
-        "candidates": list(
-            existing_candidates.values()
-        )
-
+        "candidates": list(candidates_by_url.values()),
     }
 
-    # --------------------------------------
-    # SAVE JSON
-    # --------------------------------------
-
     OUTPUT_FILE.write_text(
-
         json.dumps(
             output,
             indent=2,
-            ensure_ascii=False
+            ensure_ascii=False,
         ),
-
-        encoding="utf-8"
-
+        encoding="utf-8",
     )
-
-    # --------------------------------------
-    # SUMMARY
-    # --------------------------------------
 
     print("\n===================================")
-
     print("CAR NEWS DISCOVERY SUMMARY")
-
     print(f"Feeds successful: {successful_feeds}")
-
     print(f"Feeds failed: {failed_feeds}")
-
     print(f"New articles: {new_count}")
-
     print(f"Duplicates: {duplicate_count}")
-
-    print(
-        f"Total candidates: "
-        f"{len(existing_candidates)}"
-    )
-
+    print(f"Old invalid records removed: {removed_count}")
+    print(f"Total candidates: {len(candidates_by_url)}")
     print("Output: car_candidates.json")
-
     print("Discovery completed!")
-
     print("===================================")
 
 
-# ==========================================
-# EXECUTION
-# ==========================================
-
 if __name__ == "__main__":
-
     main()
