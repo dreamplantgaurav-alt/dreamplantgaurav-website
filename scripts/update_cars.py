@@ -1,3 +1,4 @@
+
 import json
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -7,13 +8,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-# RSS Sources
+# ==========================================
+# CONFIGURATION
+# ==========================================
+
 FEEDS = {
     "GaadiWaadi": "https://gaadiwaadi.com/feed/"
 }
 
-
-# Keywords for discovering car news
 KEYWORDS = [
     "upcoming",
     "launch",
@@ -36,22 +38,40 @@ CAR_KEYWORDS = [
 ]
 
 
-# Current time in UTC
+# ==========================================
+# PATHS
+# ==========================================
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+OUTPUT_FILE = BASE_DIR / "car_candidates.json"
+
+
+# ==========================================
+# HELPER FUNCTIONS
+# ==========================================
+
 def current_time():
-    return datetime.now(timezone.utc).isoformat()
+
+    return datetime.now(
+        timezone.utc
+    ).isoformat()
 
 
-# Generate unique ID for every article
 def generate_id(url):
+
     return hashlib.sha256(
         url.encode("utf-8")
     ).hexdigest()[:12]
 
 
-# Read RSS feed
+# ==========================================
+# RSS FETCHING
+# ==========================================
+
 def fetch_feed(name, url):
 
-    print(f"Reading RSS: {name}")
+    print(f"Reading RSS feed: {name}")
 
     request = urllib.request.Request(
         url,
@@ -88,44 +108,58 @@ def fetch_feed(name, url):
             default=""
         ).strip()
 
-        text = title.lower()
+        title_lower = title.lower()
 
-        is_upcoming = any(
-            word in text
-            for word in KEYWORDS
+        is_launch_news = any(
+            keyword in title_lower
+            for keyword in KEYWORDS
         )
 
-        is_car_related = any(
-            word in text
-            for word in CAR_KEYWORDS
+        is_car_news = any(
+            keyword in title_lower
+            for keyword in CAR_KEYWORDS
         )
 
         if (
-            is_upcoming
-            and is_car_related
+            is_launch_news
+            and is_car_news
             and link
         ):
 
             results.append({
+
                 "title": title,
+
                 "url": link,
+
                 "published": pub_date,
+
                 "source": name
+
             })
 
     return results
 
 
-# Main function
+# ==========================================
+# MAIN PROGRAM
+# ==========================================
+
 def main():
 
-    file_path = Path("car_candidates.json")
+    run_time = current_time()
 
-    # Load previous candidates
-    if file_path.exists():
+    print("Starting car news discovery...")
+
+
+    # --------------------------------------
+    # LOAD OLD DATA
+    # --------------------------------------
+
+    if OUTPUT_FILE.exists():
 
         old_data = json.loads(
-            file_path.read_text(
+            OUTPUT_FILE.read_text(
                 encoding="utf-8"
             )
         )
@@ -139,17 +173,65 @@ def main():
         }
 
 
-    # Existing articles indexed by URL
-    existing_candidates = {
-        item["url"]: item
-        for item in old_data.get(
-            "candidates", []
+    # --------------------------------------
+    # PRESERVE OLD ARTICLES
+    # --------------------------------------
+
+    existing_candidates = {}
+
+    for item in old_data.get(
+        "candidates", []
+    ):
+
+        article_url = item.get("url")
+
+        if not article_url:
+            continue
+
+        # Preserve existing article data
+        item.setdefault(
+            "id",
+            generate_id(article_url)
         )
-    }
+
+        item.setdefault(
+            "first_discovered",
+            run_time
+        )
+
+        item.setdefault(
+            "last_seen",
+            run_time
+        )
+
+        item.setdefault(
+            "status",
+            "discovered"
+        )
+
+        item.setdefault(
+            "india_launch_confirmed",
+            False
+        )
+
+        existing_candidates[
+            article_url
+        ] = item
 
 
-    # Collect new articles
+    print(
+        f"Previously saved articles: "
+        f"{len(existing_candidates)}"
+    )
+
+
+    # --------------------------------------
+    # FETCH RSS FEEDS
+    # --------------------------------------
+
     new_articles = []
+
+    successful_feeds = 0
 
     for name, url in FEEDS.items():
 
@@ -160,7 +242,15 @@ def main():
                 url
             )
 
-            new_articles.extend(articles)
+            new_articles.extend(
+                articles
+            )
+
+            successful_feeds += 1
+
+            print(
+                f"Successfully read {name}"
+            )
 
         except Exception as error:
 
@@ -169,38 +259,77 @@ def main():
             )
 
 
-    # Merge new articles with old articles
+    # --------------------------------------
+    # PROCESS ARTICLES
+    # --------------------------------------
+
+    new_count = 0
+
+    duplicate_count = 0
+
     for article in new_articles:
 
         article_url = article["url"]
 
+
+        # Already discovered
         if article_url in existing_candidates:
 
-            # Article already exists
-            existing_candidates[
+            existing = existing_candidates[
                 article_url
-            ]["last_seen"] = current_time()
+            ]
 
-            print(
-                f"Duplicate skipped: {article['title']}"
+            # Update last seen
+            existing["last_seen"] = run_time
+
+            # Preserve original ID
+            existing.setdefault(
+                "id",
+                generate_id(article_url)
             )
 
+            # Preserve first discovered date
+            existing.setdefault(
+                "first_discovered",
+                run_time
+            )
+
+            # Preserve existing status
+            existing.setdefault(
+                "status",
+                "discovered"
+            )
+
+            existing.setdefault(
+                "india_launch_confirmed",
+                False
+            )
+
+            duplicate_count += 1
+
+            print(
+                f"DUPLICATE: {article['title']}"
+            )
+
+
+        # Newly discovered article
         else:
 
-            # New article discovered
             article["id"] = generate_id(
                 article_url
             )
 
             article["first_discovered"] = (
-                current_time()
+                run_time
             )
 
             article["last_seen"] = (
-                current_time()
+                run_time
             )
 
-            article["status"] = "discovered"
+            article["status"] = (
+                "discovered"
+            )
 
             article["india_launch_confirmed"] = (
                 False
@@ -210,47 +339,73 @@ def main():
                 article_url
             ] = article
 
+            new_count += 1
+
             print(
                 f"NEW ARTICLE: {article['title']}"
             )
 
 
-    # Save everything
+    # --------------------------------------
+    # SAVE OUTPUT
+    # --------------------------------------
+
     output = {
 
-        "last_checked": current_time(),
+        "last_checked": run_time,
 
         "discovery_only": True,
 
         "candidates": list(
             existing_candidates.values()
         )
+
     }
 
 
-    file_path.write_text(
-        json.dumps(
-            output,
-            indent=2,
-            ensure_ascii=False
-        ),
+    # Save only if the JSON can be created
+    json_output = json.dumps(
+        output,
+        indent=2,
+        ensure_ascii=False
+    )
+
+    OUTPUT_FILE.write_text(
+        json_output,
         encoding="utf-8"
     )
 
 
-    print("\n----------------------")
+    # --------------------------------------
+    # SUMMARY
+    # --------------------------------------
+
+    print("\n================================")
+
+    print("DISCOVERY SUMMARY")
+
+    print(f"Successful RSS feeds: {successful_feeds}")
+
+    print(f"New articles: {new_count}")
+
+    print(f"Duplicates detected: {duplicate_count}")
 
     print(
-        f"Total articles: {len(existing_candidates)}"
+        f"Total saved articles: "
+        f"{len(existing_candidates)}"
     )
 
     print(
-        "Saved to car_candidates.json"
+        f"Last checked: {run_time}"
     )
 
     print(
-        "Discovery completed successfully!"
+        f"Output file: {OUTPUT_FILE}"
     )
+
+    print("Discovery completed successfully!")
+
+    print("================================")
 
 
 if __name__ == "__main__":
