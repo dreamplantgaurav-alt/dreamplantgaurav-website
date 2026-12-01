@@ -6,15 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>DREAMPLANTGAURAV | Official Channel Website</title>
-
-<meta name="description" content="Explore DREAMPLANTGAURAV YouTube videos, fitness, transformation, motivation, lifestyle and latest new car news.">
+<meta name="description" content="Explore DREAMPLANTGAURAV YouTube videos, fitness, transformation, motivation, lifestyle and latest car news.">
 <meta name="theme-color" content="#050b12">
 
 <style>
 :root {
   --bg: #050b12;
   --panel: #0b1520;
-  --card: #101e2b;
   --blue: #16aaff;
   --blue-light: #73d4ff;
   --green: #a8f52e;
@@ -183,15 +181,12 @@ header {
 }
 
 .hero h1 {
+  color: #ffffff;
   font-size: clamp(34px, 6vw, 76px);
   font-weight: 1000;
   line-height: 1.08;
   letter-spacing: -2px;
   overflow-wrap: anywhere;
-}
-
-.hero h1 span {
-  color: var(--green);
 }
 
 .hero p {
@@ -272,6 +267,49 @@ header {
   color: var(--blue-light);
   border: 1px solid #087fc2;
   background: #092238;
+}
+
+/* SEARCH BARS */
+
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  max-width: 540px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border: 1px solid #087fc2;
+  border-radius: 30px;
+  background: #071522;
+}
+
+.search-box span {
+  font-size: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  color: white;
+  outline: none;
+  border: none;
+  font-size: 15px;
+}
+
+.search-box input::placeholder {
+  color: #91a4b7;
+}
+
+.car-search-box {
+  max-width: 540px;
+  margin-bottom: 15px;
+  border-color: #65bd16;
+  background: #101e12;
+}
+
+.car-search-box input::placeholder {
+  color: #a6c18b;
 }
 
 /* CAR NEWS */
@@ -360,41 +398,11 @@ header {
 
 .video-toolbar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 14px;
-}
-
-.search-box {
-  flex: 1;
-  min-width: 220px;
-  max-width: 540px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 15px;
-  border: 1px solid #087fc2;
-  border-radius: 30px;
-  background: #071522;
-}
-
-.search-box span {
-  font-size: 20px;
-}
-
-.search-box input {
-  width: 100%;
-  background: transparent;
-  color: white;
-  outline: none;
-  border: none;
-  font-size: 15px;
-}
-
-.search-box input::placeholder {
-  color: #91a4b7;
 }
 
 .category-list {
@@ -625,6 +633,10 @@ footer small {
     padding: 7px 12px;
     font-size: 12px;
   }
+
+  .search-box {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 350px) {
@@ -667,7 +679,7 @@ footer small {
     <div class="hero-content">
       <span class="hero-label">OFFICIAL CHANNEL</span>
 
-      <h1>DREAMPLANT<span>GAURAV</span></h1>
+      <h1>DREAMPLANTGAURAV</h1>
 
       <p>
         Explore videos, fitness, transformation, motivation,
@@ -698,6 +710,14 @@ footer small {
       New Launches · Upcoming Cars · EVs · Facelifts · Auto Updates
     </p>
 
+    <label class="search-box car-search-box">
+      <span>⌕</span>
+      <input type="search"
+             id="car-search"
+             placeholder="Search cars, brands or car news..."
+             autocomplete="off">
+    </label>
+
     <div class="car-grid" id="car-grid">
       <div class="empty-message">Loading latest car news...</div>
     </div>
@@ -723,8 +743,6 @@ footer small {
     </p>
 
     <div class="video-toolbar">
-      <div></div>
-
       <label class="search-box">
         <span>⌕</span>
         <input type="search"
@@ -754,8 +772,7 @@ footer small {
 <footer>
   <div class="container">
     <div class="footer-brand">
-      DREAMPLANTGAURAV
-      <span> | OFFICIAL CHANNEL</span>
+      DREAMPLANTGAURAV <span>| OFFICIAL CHANNEL</span>
     </div>
 
     <div class="footer-subtitle">
@@ -777,11 +794,8 @@ footer small {
 
 <script>
 /* =====================================
-   CAR NEWS
+   COMMON HELPERS
 ===================================== */
-
-const carGrid = document.getElementById("car-grid");
-const carCount = document.getElementById("car-count");
 
 function safeText(value, fallback = "") {
   if (value === undefined || value === null) return fallback;
@@ -797,6 +811,16 @@ function safeUrl(value) {
   } catch (error) {}
   return "";
 }
+
+/* =====================================
+   CAR NEWS
+===================================== */
+
+const carGrid = document.getElementById("car-grid");
+const carCount = document.getElementById("car-count");
+const carSearch = document.getElementById("car-search");
+
+let allCars = [];
 
 function makeCarCard(item) {
   const title = safeText(item.title, "Latest Automotive Update");
@@ -853,6 +877,38 @@ function makeCarCard(item) {
   return card;
 }
 
+function renderCars() {
+  const search = carSearch.value.trim().toLowerCase();
+
+  const filtered = allCars.filter(item => {
+    const title = safeText(item.title).toLowerCase();
+    const brand = safeText(item.brand).toLowerCase();
+    const source = safeText(item.source).toLowerCase();
+    const description = safeText(item.description).toLowerCase();
+
+    return (
+      title.includes(search) ||
+      brand.includes(search) ||
+      source.includes(search) ||
+      description.includes(search)
+    );
+  });
+
+  carGrid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    carGrid.innerHTML =
+      '<div class="empty-message">No matching car news found. Try another search.</div>';
+    return;
+  }
+
+  filtered.slice(0, 12).forEach(item => {
+    carGrid.appendChild(makeCarCard(item));
+  });
+}
+
+carSearch.addEventListener("input", renderCars);
+
 async function loadCarNews() {
   try {
     const response = await fetch("./car_candidates.json?v=" + Date.now());
@@ -863,27 +919,17 @@ async function loadCarNews() {
 
     const data = await response.json();
 
-    let candidates = Array.isArray(data)
+    const candidates = Array.isArray(data)
       ? data
       : (Array.isArray(data.candidates) ? data.candidates : []);
 
-    candidates = candidates.filter(item => {
+    allCars = candidates.filter(item => {
       const status = safeText(item.status, "discovered").toLowerCase();
       return status !== "rejected" && status !== "duplicate";
     });
 
-    carCount.textContent = "🚘 " + candidates.length + " Updates";
-    carGrid.innerHTML = "";
-
-    if (candidates.length === 0) {
-      carGrid.innerHTML =
-        '<div class="empty-message">No car news available right now.</div>';
-      return;
-    }
-
-    candidates.slice(0, 12).forEach(item => {
-      carGrid.appendChild(makeCarCard(item));
-    });
+    carCount.textContent = "🚘 " + allCars.length + " Updates";
+    renderCars();
 
   } catch (error) {
     console.error("Car news error:", error);
@@ -928,11 +974,9 @@ function getVideoTitle(video) {
 }
 
 function getVideoCategory(video) {
-  const category = safeText(
+  return safeText(
     video.category || video.categories?.[0] || video.playlist_title || "Videos"
   );
-
-  return category;
 }
 
 function getThumbnail(video, id) {
@@ -1026,37 +1070,7 @@ function renderVideos() {
   });
 }
 
-async function loadVideos() {
-  try {
-    const response = await fetch("./videos.json?v=" + Date.now());
-
-    if (!response.ok) {
-      throw new Error("Could not load videos.json");
-    }
-
-    const data = await response.json();
-
-    allVideos = Array.isArray(data)
-      ? data
-      : (Array.isArray(data.videos) ? data.videos : []);
-
-    videoCount.textContent = "▶ " + allVideos.length + " Videos";
-
-    renderVideos();
-
-  } catch (error) {
-    console.error("Video loading error:", error);
-    videoCount.textContent = "▶ Videos";
-    videoGrid.innerHTML =
-      '<div class="empty-message">Videos could not be loaded. Please check videos.json.</div>';
-  }
-}
-
-/* SEARCH */
-
 videoSearch.addEventListener("input", renderVideos);
-
-/* CATEGORY FILTER */
 
 categoryList.addEventListener("click", event => {
   const button = event.target.closest(".category-btn");
@@ -1072,6 +1086,31 @@ categoryList.addEventListener("click", event => {
 
   renderVideos();
 });
+
+async function loadVideos() {
+  try {
+    const response = await fetch("./videos.json?v=" + Date.now());
+
+    if (!response.ok) {
+      throw new Error("Could not load videos.json");
+    }
+
+    const data = await response.json();
+
+    allVideos = Array.isArray(data)
+      ? data
+      : (Array.isArray(data.videos) ? data.videos : []);
+
+    videoCount.textContent = "▶ " + allVideos.length + " Videos";
+    renderVideos();
+
+  } catch (error) {
+    console.error("Video loading error:", error);
+    videoCount.textContent = "▶ Videos";
+    videoGrid.innerHTML =
+      '<div class="empty-message">Videos could not be loaded. Please check videos.json.</div>';
+  }
+}
 
 /* INITIAL LOAD */
 
