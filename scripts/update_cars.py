@@ -14,7 +14,7 @@ from pathlib import Path
 
 FEEDS = {
     "GaadiWaadi": "https://gaadiwaadi.com/feed/",
-    "HT Auto": "https://auto.hindustantimes.com/rss/auto/cars"
+    "ZigWheels": "https://www.zigwheels.com/news.rss"
 }
 
 
@@ -49,7 +49,6 @@ CAR_KEYWORDS = [
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 OUTPUT_FILE = BASE_DIR / "car_candidates.json"
 
 
@@ -58,14 +57,10 @@ OUTPUT_FILE = BASE_DIR / "car_candidates.json"
 # ==========================================
 
 def current_time():
-
-    return datetime.now(
-        timezone.utc
-    ).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
 def generate_id(url):
-
     return hashlib.sha256(
         url.encode("utf-8")
     ).hexdigest()[:12]
@@ -90,7 +85,6 @@ def fetch_feed(name, url):
         request,
         timeout=30
     ) as response:
-
         xml_data = response.read()
 
     root = ET.fromstring(xml_data)
@@ -126,22 +120,13 @@ def fetch_feed(name, url):
             for keyword in CAR_KEYWORDS
         )
 
-        if (
-            is_launch_news
-            and is_car_news
-            and link
-        ):
+        if is_launch_news and is_car_news and link:
 
             results.append({
-
                 "title": title,
-
                 "url": link,
-
                 "published": pub_date,
-
                 "source": name
-
             })
 
     print(
@@ -187,45 +172,23 @@ def main():
 
     existing_candidates = {}
 
-    for item in old_data.get(
-        "candidates", []
-    ):
+    for item in old_data.get("candidates", []):
 
         url = item.get("url")
 
         if not url:
             continue
 
-        item.setdefault(
-            "id",
-            generate_id(url)
-        )
-
-        item.setdefault(
-            "first_discovered",
-            run_time
-        )
-
-        item.setdefault(
-            "last_seen",
-            run_time
-        )
-
-        item.setdefault(
-            "status",
-            "discovered"
-        )
-
-        item.setdefault(
-            "india_launch_confirmed",
-            False
-        )
+        item.setdefault("id", generate_id(url))
+        item.setdefault("first_discovered", run_time)
+        item.setdefault("last_seen", run_time)
+        item.setdefault("status", "discovered")
+        item.setdefault("india_launch_confirmed", False)
 
         existing_candidates[url] = item
 
     print(
-        f"Existing candidates: "
-        f"{len(existing_candidates)}"
+        f"Existing candidates: {len(existing_candidates)}"
     )
 
     # --------------------------------------
@@ -235,7 +198,6 @@ def main():
     discovered_articles = []
 
     successful_feeds = 0
-
     failed_feeds = 0
 
     for source_name, feed_url in FEEDS.items():
@@ -247,10 +209,7 @@ def main():
                 feed_url
             )
 
-            discovered_articles.extend(
-                articles
-            )
-
+            discovered_articles.extend(articles)
             successful_feeds += 1
 
         except Exception as error:
@@ -266,7 +225,6 @@ def main():
     # --------------------------------------
 
     new_count = 0
-
     duplicate_count = 0
 
     for article in discovered_articles:
@@ -280,25 +238,10 @@ def main():
 
             existing["last_seen"] = run_time
 
-            existing.setdefault(
-                "id",
-                generate_id(url)
-            )
-
-            existing.setdefault(
-                "first_discovered",
-                run_time
-            )
-
-            existing.setdefault(
-                "status",
-                "discovered"
-            )
-
-            existing.setdefault(
-                "india_launch_confirmed",
-                False
-            )
+            existing.setdefault("id", generate_id(url))
+            existing.setdefault("first_discovered", run_time)
+            existing.setdefault("status", "discovered")
+            existing.setdefault("india_launch_confirmed", False)
 
             duplicate_count += 1
 
@@ -310,13 +253,9 @@ def main():
         else:
 
             article["id"] = generate_id(url)
-
             article["first_discovered"] = run_time
-
             article["last_seen"] = run_time
-
             article["status"] = "discovered"
-
             article["india_launch_confirmed"] = False
 
             existing_candidates[url] = article
@@ -332,15 +271,9 @@ def main():
     # --------------------------------------
 
     output = {
-
         "last_checked": run_time,
-
         "discovery_only": True,
-
-        "candidates": list(
-            existing_candidates.values()
-        )
-
+        "candidates": list(existing_candidates.values())
     }
 
     # --------------------------------------
@@ -348,15 +281,12 @@ def main():
     # --------------------------------------
 
     OUTPUT_FILE.write_text(
-
         json.dumps(
             output,
             indent=2,
             ensure_ascii=False
         ),
-
         encoding="utf-8"
-
     )
 
     # --------------------------------------
@@ -364,33 +294,7 @@ def main():
     # --------------------------------------
 
     print("\n===================================")
-
     print("CAR NEWS DISCOVERY SUMMARY")
 
     print(f"Feeds successful: {successful_feeds}")
-
-    print(f"Feeds failed: {failed_feeds}")
-
-    print(f"New articles: {new_count}")
-
-    print(f"Duplicates: {duplicate_count}")
-
-    print(
-        f"Total candidates: "
-        f"{len(existing_candidates)}"
-    )
-
-    print("Output: car_candidates.json")
-
-    print("Discovery completed!")
-
-    print("===================================")
-
-
-# ==========================================
-# EXECUTION
-# ==========================================
-
-if __name__ == "__main__":
-
-    main()
+    print(f
